@@ -1,0 +1,78 @@
+{
+  "investigation_id": "INV-20261216-181656-b0f5ac",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0002",
+    "decision": "attack",
+    "suspected_class": "probe",
+    "severity": "low",
+    "key_findings": [
+      {
+        "claim": "conn_state is REJ (rare in benign traffic, deviation_score=1.0)",
+        "evidence_ids": [
+          "E2.1"
+        ]
+      },
+      {
+        "claim": "history is Sr (rare in benign traffic, deviation_score=1.0)",
+        "evidence_ids": [
+          "E2.2"
+        ]
+      },
+      {
+        "claim": "detector predicts probe with 99.24% confidence",
+        "evidence_ids": [
+          "E3.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "conn_state_REJ",
+        "history_Sr",
+        "src_ip_bytes",
+        "dst_ip_bytes",
+        "src_bytes",
+        "src_pkts",
+        "dst_bytes"
+      ],
+      "opposing_features": [
+        "conn_state_SF"
+      ],
+      "evidence_ids": [
+        "E4.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probe attacks in 5G O-RAN testbeds are labeled as 'probe' in the NetsLab dataset",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E5.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with unusual but common patterns (e.g., short-lived connections)"
+    ],
+    "limitations": [
+      "SHAP explains model behavior, not real-world cause; T1499 is more about DoS than probes"
+    ],
+    "confidence_note": "Classifier score (0.9924) indicates high confidence but not certainty",
+    "recommended_response": "Monitor for further probe activity and block REJ connections"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 977.86,
+    "llm_calls": 6,
+    "tool_calls": 5,
+    "prompt_tokens": 11389,
+    "completion_tokens": 1458,
+    "peak_memory_mb": 320.2
+  }
+}

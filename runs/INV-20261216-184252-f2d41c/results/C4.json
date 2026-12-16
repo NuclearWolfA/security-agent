@@ -1,0 +1,25 @@
+{
+ "query": "What is a probe attack in 5G O-RAN?",
+ "items": [
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-DATASET",
+   "source_title": "NetsLab 5G O-RAN IDD dataset description",
+   "source": "NetsLab, University College Dublin, dataset page",
+   "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+   "score": 0.3514,
+   "text": "PARAPHRASE, replace with verbatim text from the dataset page or paper (Civciss et al., IEEE GLOBECOM 2025). The dataset contains network flow records captured in a 5G O-RAN testbed with benign traffic and attacks launched against the O-Cloud edge, labelled by attack_category (for example ddos, probe and bruteforce) and attack_type.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-REACT-p8-4",
+   "source_title": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (ICLR 2023)",
+   "source": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (ICLR 2023), page 8",
+   "url": "https://arxiv.org/abs/2210.03629",
+   "score": 0.0368,
+   "text": "(IM), from Huang et al. (2022b), in which actions from an embodied agent are motivated by an eponymous \u201cinner monologue\u201d. However, IM\u2019s \u201cinner monologue\u201d is limited to observations of the environment state and what needs to be completed by the agent for the goal to be satis\ufb01ed. In contrast, the reasoning traces in ReAct for decision making is \ufb02exible and sparse, allowing diverse reasoning types (see Section 2) to be induced for different tasks. To demonstrate the differences between ReAct and IM, and to highlight the importance of internal reasoning vs. simple reactions to external feedback, w",
+   "evidence_id": "E4.2"
+  }
+ ]
+}

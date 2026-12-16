@@ -1,0 +1,50 @@
+{
+ "items": [
+  {
+   "kind": "detector_prediction",
+   "case_id": "C0002",
+   "model_id": "RandomForestClassifier-netslab5goran-v1",
+   "predicted_class": "ddos",
+   "class_scores": {
+    "benign": 0.0,
+    "bruteforce": 0.0,
+    "ddos": 0.9996,
+    "probe": 0.0003
+   },
+   "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+   "n_records": 5,
+   "record_votes": {
+    "ddos": 5
+   },
+   "top_record_id": "R000006",
+   "per_record": [
+    {
+     "record_id": "R000006",
+     "predicted_class": "ddos",
+     "score": 1.0
+    },
+    {
+     "record_id": "R000007",
+     "predicted_class": "ddos",
+     "score": 0.9998
+    },
+    {
+     "record_id": "R000008",
+     "predicted_class": "ddos",
+     "score": 1.0
+    },
+    {
+     "record_id": "R000009",
+     "predicted_class": "ddos",
+     "score": 0.9998
+    },
+    {
+     "record_id": "R000010",
+     "predicted_class": "ddos",
+     "score": 0.9986
+    }
+   ],
+   "evidence_id": "E2.1"
+  }
+ ]
+}

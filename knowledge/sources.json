@@ -1,0 +1,5 @@
+[
+ {"file": "ReAct.pdf", "prefix": "KB-REACT", "title": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (ICLR 2023)", "url": "https://arxiv.org/abs/2210.03629"},
+ {"file": "SHAP.pdf", "prefix": "KB-SHAP", "title": "Lundberg and Lee, A Unified Approach to Interpreting Model Predictions (NeurIPS 2017)", "url": "https://arxiv.org/abs/1705.07874"},
+ {"file": "faithfull.pdf", "prefix": "KB-FAITH", "title": "Jacovi and Goldberg, Towards Faithfully Interpretable NLP Systems (ACL 2020)", "url": "https://aclanthology.org/2020.acl-main.386/"}
+]

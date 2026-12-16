@@ -1,0 +1,76 @@
+{
+  "investigation_id": "INV-20261216-184252-f2d41c",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0003",
+    "decision": "attack",
+    "suspected_class": "probe",
+    "severity": "medium",
+    "key_findings": [
+      {
+        "claim": "Duration is below benign p05 (0.0 vs 0.0003)",
+        "evidence_ids": [
+          "E1.12"
+        ]
+      },
+      {
+        "claim": "conn_state_S0 has deviation score 0.94 (observed: 1.0, benign share: 0.053)",
+        "evidence_ids": [
+          "E1.5"
+        ]
+      },
+      {
+        "claim": "Probe class predicted with 64.98% confidence",
+        "evidence_ids": [
+          "E2.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_pkts",
+        "history_D",
+        "conn_state_S0",
+        "service_-",
+        "proto_udp"
+      ],
+      "opposing_features": [
+        "conn_state_REJ"
+      ],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probe attacks in 5G O-RAN involve scanning for open ports or services",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with unusual service configuration"
+    ],
+    "limitations": [
+      "SHAP does not indicate real-world cause"
+    ],
+    "confidence_note": "64.98% classifier score (not certainty of the assessment)",
+    "recommended_response": "Monitor for further probe activity and block UDP traffic from this source"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 875.58,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 13468,
+    "completion_tokens": 1061,
+    "peak_memory_mb": 318.1
+  }
+}

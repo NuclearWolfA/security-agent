@@ -1,0 +1,89 @@
+{
+ "summary": {
+  "case_id": "C0002",
+  "n_records": 1,
+  "record_ids": [
+   "R000002"
+  ],
+  "reference": "benign training rows only. numeric: deviation_score = (value - benign_median)/(p95-p05); categorical: deviation_score = 1 - benign share of this value / benign share of the most common value (0 = as common as the usual benign value, near 1 = rare or unseen in benign)"
+ },
+ "items": [
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000002"
+   ],
+   "feature": "conn_state",
+   "type": "categorical",
+   "observed_value": "REJ",
+   "benign_share_of_that_value": 0.0,
+   "benign_most_common": "SF",
+   "rare_in_benign": true,
+   "deviation_score": 1.0,
+   "evidence_id": "E2.1"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000002"
+   ],
+   "feature": "history",
+   "type": "categorical",
+   "observed_value": "Sr",
+   "benign_share_of_that_value": 0.0,
+   "benign_most_common": "ShADadtTFf",
+   "rare_in_benign": true,
+   "deviation_score": 1.0,
+   "evidence_id": "E2.2"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000002"
+   ],
+   "feature": "service",
+   "type": "categorical",
+   "observed_value": "-",
+   "benign_share_of_that_value": 0.123,
+   "benign_most_common": "http",
+   "rare_in_benign": false,
+   "deviation_score": 0.809,
+   "evidence_id": "E2.3"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000002"
+   ],
+   "feature": "duration",
+   "type": "numeric",
+   "observed_value": 0.0001,
+   "benign_median": 16.5173,
+   "benign_p05": 0.0003,
+   "benign_p95": 128.3412,
+   "outside_benign_p05_p95": true,
+   "position": "below benign p05",
+   "deviation_score": -0.129,
+   "evidence_id": "E2.4"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000002"
+   ],
+   "feature": "proto",
+   "type": "categorical",
+   "observed_value": "tcp",
+   "benign_share_of_that_value": 0.809,
+   "benign_most_common": "tcp",
+   "rare_in_benign": false,
+   "deviation_score": 0.0,
+   "evidence_id": "E2.5"
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+  "E2.1": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0002",
+      "record_ids": [
+        "R000002"
+      ],
+      "feature": "conn_state",
+      "type": "categorical",
+      "observed_value": "REJ",
+      "benign_share_of_that_value": 0.0,
+      "benign_most_common": "SF",
+      "rare_in_benign": true,
+      "deviation_score": 1.0,
+      "evidence_id": "E2.1"
+    }
+  },
+  "E2.2": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0002",
+      "record_ids": [
+        "R000002"
+      ],
+      "feature": "history",
+      "type": "categorical",
+      "observed_value": "Sr",
+      "benign_share_of_that_value": 0.0,
+      "benign_most_common": "ShADadtTFf",
+      "rare_in_benign": true,
+      "deviation_score": 1.0,
+      "evidence_id": "E2.2"
+    }
+  },
+  "E2.3": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0002",
+      "record_ids": [
+        "R000002"
+      ],
+      "feature": "service",
+      "type": "categorical",
+      "observed_value": "-",
+      "benign_share_of_that_value": 0.123,
+      "benign_most_common": "http",
+      "rare_in_benign": false,
+      "deviation_score": 0.809,
+      "evidence_id": "E2.3"
+    }
+  },
+  "E2.4": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0002",
+      "record_ids": [
+        "R000002"
+      ],
+      "feature": "duration",
+      "type": "numeric",
+      "observed_value": 0.0001,
+      "benign_median": 16.5173,
+      "benign_p05": 0.0003,
+      "benign_p95": 128.3412,
+      "outside_benign_p05_p95": true,
+      "position": "below benign p05",
+      "deviation_score": -0.129,
+      "evidence_id": "E2.4"
+    }
+  },
+  "E2.5": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0002",
+      "record_ids": [
+        "R000002"
+      ],
+      "feature": "proto",
+      "type": "categorical",
+      "observed_value": "tcp",
+      "benign_share_of_that_value": 0.809,
+      "benign_most_common": "tcp",
+      "rare_in_benign": false,
+      "deviation_score": 0.0,
+      "evidence_id": "E2.5"
+    }
+  },
+  "E3.1": {
+    "call_id": "C3",
+    "tool": "run_detector",
+    "data": {
+      "kind": "detector_prediction",
+      "case_id": "C0002",
+      "model_id": "RandomForestClassifier-netslab5goran-v1",
+      "predicted_class": "probe",
+      "class_scores": {
+        "benign": 0.0,
+        "bruteforce": 0.0002,
+        "ddos": 0.0073,
+        "probe": 0.9924
+      },
+      "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+      "n_records": 1,
+      "record_votes": {
+        "probe": 1
+      },
+      "top_record_id": "R000002",
+      "evidence_id": "E3.1"
+    }
+  },
+  "E4.1": {
+    "call_id": "C4",
+    "tool": "explain_prediction",
+    "data": {
+      "kind": "shap_explanation",
+      "record_id": "R000002",
+      "explained_class": "probe",
+      "predicted_score_for_class": 0.9924,
+      "output_scale": "probability",
+      "base_value": 0.21704,
+      "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+      "top_contributions": [
+        {
+          "feature": "conn_state_REJ",
+          "value": 1.0,
+          "shap": 0.11998,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_ip_bytes",
+          "value": 88.0,
+          "shap": 0.0825,
+          "direction": "supports"
+        },
+        {
+          "feature": "history_Sr",
+          "value": 1.0,
+          "shap": 0.07882,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_ip_bytes",
+          "value": 80.0,
+          "shap": 0.07563,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_bytes",
+          "value": 0.0,
+          "shap": 0.06691,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_pkts",
+          "value": 2.0,
+          "shap": 0.05995,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_bytes",
+          "value": 0.0,
+          "shap": 0.04608,
+          "direction": "supports"
+        },
+        {
+          "feature": "conn_state_SF",
+          "value": 0.0,
+          "shap": 0.04102,
+          "direction": "supports"
+        }
+      ],
+      "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+      "evidence_id": "E4.1"
+    }
+  },
+  "E5.1": {
+    "call_id": "C5",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-DATASET",
+      "source_title": "NetsLab 5G O-RAN IDD dataset description",
+      "source": "NetsLab, University College Dublin, dataset page",
+      "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+      "score": 0.2667,
+      "text": "PARAPHRASE, replace with verbatim text from the dataset page or paper (Civciss et al., IEEE GLOBECOM 2025). The dataset contains network flow records captured in a 5G O-RAN testbed with benign traffic and attacks launched against the O-Cloud edge, labelled by attack_category (for example ddos, probe and bruteforce) and attack_type.",
+      "evidence_id": "E5.1"
+    }
+  },
+  "E5.2": {
+    "call_id": "C5",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-T1499",
+      "source_title": "MITRE ATT&CK T1499 Endpoint Denial of Service",
+      "source": "MITRE ATT&CK Enterprise, technique T1499",
+      "url": "https://attack.mitre.org/techniques/T1499/",
+      "score": 0.1435,
+      "text": "PARAPHRASE, replace with verbatim text. Endpoint denial of service exhausts the resources of a system or service rather than the network, for example by exhausting operating system resources such as the TCP connection table (SYN flood) or by overwhelming an application with requests. It can be achieved without saturating the network link.",
+      "evidence_id": "E5.2"
+    }
+  }
+}

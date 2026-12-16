@@ -1,0 +1,338 @@
+{
+ "summary": {
+  "case_id": "C0002",
+  "n_records": 5,
+  "record_ids": [
+   "R000006",
+   "R000007",
+   "R000008",
+   "R000009",
+   "R000010"
+  ],
+  "reference": "benign training rows only. numeric: deviation_score = (case_mean - benign_median)/(p95-p05); categorical: deviation_score = case share of its most common value - benign share of that value"
+ },
+ "items": [
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "src_bytes",
+   "type": "numeric",
+   "case_mean": 0.0,
+   "case_min": 0.0,
+   "case_max": 0.0,
+   "benign_median": 45000.0,
+   "benign_p05": 0.0,
+   "benign_p95": 45000.0,
+   "outside_benign_p05_p95": false,
+   "deviation_score": -1.0,
+   "evidence_id": "E1.1"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "dst_bytes",
+   "type": "numeric",
+   "case_mean": 0.0,
+   "case_min": 0.0,
+   "case_max": 0.0,
+   "benign_median": 1417569.0,
+   "benign_p05": 0.0,
+   "benign_p95": 1417569.0,
+   "outside_benign_p05_p95": false,
+   "deviation_score": -1.0,
+   "evidence_id": "E1.2"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "is_GET_mthd",
+   "type": "numeric",
+   "case_mean": 0.0,
+   "case_min": 0.0,
+   "case_max": 0.0,
+   "benign_median": 1.0,
+   "benign_p05": 0.0,
+   "benign_p95": 1.0,
+   "outside_benign_p05_p95": false,
+   "deviation_score": -1.0,
+   "evidence_id": "E1.3"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "is_file_transfered",
+   "type": "numeric",
+   "case_mean": 0.0,
+   "case_min": 0.0,
+   "case_max": 0.0,
+   "benign_median": 1.0,
+   "benign_p05": 0.0,
+   "benign_p95": 1.0,
+   "outside_benign_p05_p95": false,
+   "deviation_score": -1.0,
+   "evidence_id": "E1.4"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "service",
+   "type": "categorical",
+   "case_most_common": "-",
+   "case_share": 1.0,
+   "benign_share_of_that_value": 0.123,
+   "benign_most_common": "http",
+   "rare_in_benign": false,
+   "deviation_score": 0.877,
+   "evidence_id": "E1.5"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "files_total_bytes",
+   "type": "numeric",
+   "case_mean": 0.0,
+   "case_min": 0.0,
+   "case_max": 0.0,
+   "benign_median": 7221.0,
+   "benign_p05": 0.0,
+   "benign_p95": 10415.0,
+   "outside_benign_p05_p95": false,
+   "deviation_score": -0.693,
+   "evidence_id": "E1.6"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "src_ip_bytes",
+   "type": "numeric",
+   "case_mean": 361.6,
+   "case_min": 80.0,
+   "case_max": 784.0,
+   "benign_median": 61484.0,
+   "benign_p05": 81.0,
+   "benign_p95": 122968.0,
+   "outside_benign_p05_p95": false,
+   "deviation_score": -0.497,
+   "evidence_id": "E1.7"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "dst_ip_bytes",
+   "type": "numeric",
+   "case_mean": 51.2,
+   "case_min": 0.0,
+   "case_max": 88.0,
+   "benign_median": 1453769.0,
+   "benign_p05": 0.0,
+   "benign_p95": 2942738.0,
+   "outside_benign_p05_p95": false,
+   "deviation_score": -0.494,
+   "evidence_id": "E1.8"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "src_pkts",
+   "type": "numeric",
+   "case_mean": 12.4,
+   "case_min": 2.0,
+   "case_max": 28.0,
+   "benign_median": 410.0,
+   "benign_p05": 1.0,
+   "benign_p95": 820.0,
+   "outside_benign_p05_p95": false,
+   "deviation_score": -0.485,
+   "evidence_id": "E1.9"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "history",
+   "type": "categorical",
+   "case_most_common": "Sh",
+   "case_share": 0.4,
+   "benign_share_of_that_value": 0.016,
+   "benign_most_common": "ShADadtTFf",
+   "rare_in_benign": true,
+   "deviation_score": 0.384,
+   "evidence_id": "E1.10"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "conn_state",
+   "type": "categorical",
+   "case_most_common": "S1",
+   "case_share": 0.4,
+   "benign_share_of_that_value": 0.031,
+   "benign_most_common": "SF",
+   "rare_in_benign": true,
+   "deviation_score": 0.369,
+   "evidence_id": "E1.11"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "dst_pkts",
+   "type": "numeric",
+   "case_mean": 1.2,
+   "case_min": 0.0,
+   "case_max": 2.0,
+   "benign_median": 851.0,
+   "benign_p05": 0.0,
+   "benign_p95": 2582.0,
+   "outside_benign_p05_p95": false,
+   "deviation_score": -0.329,
+   "evidence_id": "E1.12"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "proto",
+   "type": "categorical",
+   "case_most_common": "tcp",
+   "case_share": 0.6,
+   "benign_share_of_that_value": 0.809,
+   "benign_most_common": "tcp",
+   "rare_in_benign": false,
+   "deviation_score": -0.209,
+   "evidence_id": "E1.13"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "http_trans_depth",
+   "type": "numeric",
+   "case_mean": 0.0,
+   "case_min": 0.0,
+   "case_max": 0.0,
+   "benign_median": 26.0,
+   "benign_p05": 0.0,
+   "benign_p95": 165.0,
+   "outside_benign_p05_p95": false,
+   "deviation_score": -0.158,
+   "evidence_id": "E1.14"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0002",
+   "record_ids": [
+    "R000006",
+    "R000007",
+    "R000008",
+    "R000009",
+    "R000010"
+   ],
+   "feature": "duration",
+   "type": "numeric",
+   "case_mean": 14.299,
+   "case_min": 0.0,
+   "case_max": 35.8977,
+   "benign_median": 16.5173,
+   "benign_p05": 0.0003,
+   "benign_p95": 128.3412,
+   "outside_benign_p05_p95": false,
+   "deviation_score": -0.017,
+   "evidence_id": "E1.15"
+  }
+ ]
+}

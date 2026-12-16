@@ -1,0 +1,225 @@
+{
+ "summary": {
+  "case_id": "C0003",
+  "n_records": 1,
+  "record_ids": [
+   "R000003"
+  ],
+  "reference": "benign training rows only. numeric: deviation_score = (value - benign_median)/(p95-p05); categorical: deviation_score = 1 - benign share of this value / benign share of the most common value (0 = as common as the usual benign value, near 1 = rare or unseen in benign)"
+ },
+ "items": [
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "src_bytes",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 45000.0,
+   "benign_p05": 0.0,
+   "benign_p95": 45000.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": -1.0,
+   "evidence_id": "E1.1"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "dst_bytes",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 1417569.0,
+   "benign_p05": 0.0,
+   "benign_p95": 1417569.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": -1.0,
+   "evidence_id": "E1.2"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "is_GET_mthd",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 1.0,
+   "benign_p05": 0.0,
+   "benign_p95": 1.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": -1.0,
+   "evidence_id": "E1.3"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "is_file_transfered",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 1.0,
+   "benign_p05": 0.0,
+   "benign_p95": 1.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": -1.0,
+   "evidence_id": "E1.4"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "conn_state",
+   "type": "categorical",
+   "observed_value": "S0",
+   "benign_share_of_that_value": 0.053,
+   "benign_most_common": "SF",
+   "rare_in_benign": false,
+   "deviation_score": 0.94,
+   "evidence_id": "E1.5"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "service",
+   "type": "categorical",
+   "observed_value": "-",
+   "benign_share_of_that_value": 0.123,
+   "benign_most_common": "http",
+   "rare_in_benign": false,
+   "deviation_score": 0.809,
+   "evidence_id": "E1.6"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "history",
+   "type": "categorical",
+   "observed_value": "D",
+   "benign_share_of_that_value": 0.038,
+   "benign_most_common": "ShADadtTFf",
+   "rare_in_benign": true,
+   "deviation_score": 0.806,
+   "evidence_id": "E1.7"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "proto",
+   "type": "categorical",
+   "observed_value": "udp",
+   "benign_share_of_that_value": 0.185,
+   "benign_most_common": "tcp",
+   "rare_in_benign": false,
+   "deviation_score": 0.771,
+   "evidence_id": "E1.8"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "src_pkts",
+   "type": "numeric",
+   "observed_value": 2.0,
+   "benign_median": 410.0,
+   "benign_p05": 1.0,
+   "benign_p95": 820.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": -0.498,
+   "evidence_id": "E1.9"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "dst_pkts",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 851.0,
+   "benign_p05": 0.0,
+   "benign_p95": 2582.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": -0.33,
+   "evidence_id": "E1.10"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "http_trans_depth",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 26.0,
+   "benign_p05": 0.0,
+   "benign_p95": 165.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": -0.158,
+   "evidence_id": "E1.11"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "duration",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 16.5173,
+   "benign_p05": 0.0003,
+   "benign_p95": 128.3412,
+   "outside_benign_p05_p95": true,
+   "position": "below benign p05",
+   "deviation_score": -0.129,
+   "evidence_id": "E1.12"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0003",
+   "record_ids": [
+    "R000003"
+   ],
+   "feature": "http_status_error",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 0.0,
+   "benign_p05": 0.0,
+   "benign_p95": 0.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": 0.0,
+   "evidence_id": "E1.13"
+  }
+ ]
+}

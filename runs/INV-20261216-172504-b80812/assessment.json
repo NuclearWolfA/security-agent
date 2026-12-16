@@ -1,0 +1,30 @@
+{
+  "investigation_id": "INV-20261216-172504-b80812",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0002",
+    "decision": "insufficient_evidence",
+    "suspected_class": null,
+    "severity": "unknown",
+    "key_findings": [],
+    "model_evidence": {},
+    "security_interpretation": [],
+    "alternative_explanations": [],
+    "limitations": [
+      "Investigation stopped: llm_failure"
+    ],
+    "confidence_note": "No assessment could be produced.",
+    "recommended_response": "Human review required.",
+    "generated_by": "harness_fallback"
+  },
+  "usage": {
+    "stop_reason": "llm_failure",
+    "status": "incomplete",
+    "latency_s": 1133.1,
+    "llm_calls": 4,
+    "tool_calls": 3,
+    "prompt_tokens": 8795,
+    "completion_tokens": 354,
+    "peak_memory_mb": 308.4
+  }
+}

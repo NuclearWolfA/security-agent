@@ -1,0 +1,200 @@
+{
+  "duration": {
+    "type": "numeric",
+    "mean": 31.334140484444195,
+    "std": 101.67939377355926,
+    "median": 16.51726,
+    "p05": 0.0002916500000000001,
+    "p95": 128.34123049999857,
+    "n": 17614
+  },
+  "src_bytes": {
+    "type": "numeric",
+    "mean": 43143.12092653571,
+    "std": 1024873.0310162497,
+    "median": 45000.0,
+    "p05": 0.0,
+    "p95": 45000.0,
+    "n": 17614
+  },
+  "dst_bytes": {
+    "type": "numeric",
+    "mean": 4351920.226070171,
+    "std": 27443531.256822634,
+    "median": 1417569.0,
+    "p05": 0.0,
+    "p95": 1417569.0,
+    "n": 17614
+  },
+  "missed_bytes": {
+    "type": "numeric",
+    "mean": 0.0,
+    "std": 0.0,
+    "median": 0.0,
+    "p05": 0.0,
+    "p95": 0.0,
+    "n": 17614
+  },
+  "src_pkts": {
+    "type": "numeric",
+    "mean": 1792.6175769274441,
+    "std": 10730.063930628323,
+    "median": 410.0,
+    "p05": 1.0,
+    "p95": 820.0,
+    "n": 17614
+  },
+  "src_ip_bytes": {
+    "type": "numeric",
+    "mean": 152455.54780288407,
+    "std": 1245667.9014194545,
+    "median": 61484.0,
+    "p05": 81.0,
+    "p95": 122968.0,
+    "n": 17614
+  },
+  "dst_pkts": {
+    "type": "numeric",
+    "mean": 3623.7410014760985,
+    "std": 19705.555983612663,
+    "median": 851.0,
+    "p05": 0.0,
+    "p95": 2582.0,
+    "n": 17614
+  },
+  "dst_ip_bytes": {
+    "type": "numeric",
+    "mean": 5226262.099466333,
+    "std": 28610226.528108135,
+    "median": 1453769.0,
+    "p05": 0.0,
+    "p95": 2942738.0,
+    "n": 17614
+  },
+  "http_trans_depth": {
+    "type": "numeric",
+    "mean": 52.988986033836724,
+    "std": 59.377519035711536,
+    "median": 26.0,
+    "p05": 0.0,
+    "p95": 165.0,
+    "n": 17614
+  },
+  "files_total_bytes": {
+    "type": "numeric",
+    "mean": 4722554.309640059,
+    "std": 82442594.44577976,
+    "median": 7221.0,
+    "p05": 0.0,
+    "p95": 10415.0,
+    "n": 17614
+  },
+  "is_GET_mthd": {
+    "type": "numeric",
+    "mean": 0.6417622345861247,
+    "std": 0.47949611249812973,
+    "median": 1.0,
+    "p05": 0.0,
+    "p95": 1.0,
+    "n": 17614
+  },
+  "http_status_error": {
+    "type": "numeric",
+    "mean": 0.00017031906438060634,
+    "std": 0.013049893648100913,
+    "median": 0.0,
+    "p05": 0.0,
+    "p95": 0.0,
+    "n": 17614
+  },
+  "is_file_transfered": {
+    "type": "numeric",
+    "mean": 0.6469285795390031,
+    "std": 0.4779382396187984,
+    "median": 1.0,
+    "p05": 0.0,
+    "p95": 1.0,
+    "n": 17614
+  },
+  "proto": {
+    "type": "categorical",
+    "top": "tcp",
+    "freq": {
+      "tcp": 0.8087,
+      "udp": 0.1854,
+      "icmp": 0.0056,
+      "unknown_transport": 0.0004
+    },
+    "n": 17614
+  },
+  "service": {
+    "type": "categorical",
+    "top": "http",
+    "freq": {
+      "http": 0.6447,
+      "dns": 0.1704,
+      "-": 0.1231,
+      "ssl": 0.0513,
+      "quic,ssl": 0.0074,
+      "ntp": 0.0025,
+      "dhcp": 0.0006,
+      "gtpv1": 0.0001
+    },
+    "n": 17614
+  },
+  "conn_state": {
+    "type": "categorical",
+    "top": "SF",
+    "freq": {
+      "SF": 0.8849,
+      "S0": 0.053,
+      "S1": 0.0313,
+      "OTH": 0.0111,
+      "RSTO": 0.0108,
+      "RSTR": 0.006,
+      "SHR": 0.0012,
+      "S3": 0.0006,
+      "S2": 0.0005,
+      "RSTRH": 0.0005,
+      "SH": 0.0002
+    },
+    "n": 17614
+  },
+  "history": {
+    "type": "categorical",
+    "top": "ShADadtTFf",
+    "freq": {
+      "ShADadtTFf": 0.1938,
+      "ShADTadttTtTtFf": 0.191,
+      "ShADTadttTtTFf": 0.1893,
+      "Dd": 0.1477,
+      "D": 0.0376,
+      "ShADTadtTFf": 0.0304,
+      "ShADadFf": 0.0269,
+      "ShADTadtFf": 0.0237,
+      "ShADadttFf": 0.0181,
+      "Sh": 0.0158,
+      "S": 0.0153,
+      "ShADad": 0.007,
+      "-": 0.006,
+      "ShADadtFf": 0.0041,
+      "ShR": 0.0041,
+      "ShADadFRfR": 0.0033,
+      "ShADTadttttFf": 0.0032,
+      "ShADTaTdtFf": 0.003,
+      "ShADTadtFfR": 0.0026,
+      "ShADTadttttTtFf": 0.0024,
+      "ShADTadttttTFf": 0.0023,
+      "ShADTadttFf": 0.0022,
+      "ShADTadttTFf": 0.0021,
+      "ShADTadTtFf": 0.0019,
+      "ShADadTFf": 0.0017,
+      "ShADTadtttTtFf": 0.0016,
+      "ShADTadttTttFf": 0.0015,
+      "ShADTadttT": 0.0012,
+      "ShADadFfR": 0.0011,
+      "R": 0.001
+    },
+    "n": 17614
+  }
+}

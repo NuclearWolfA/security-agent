@@ -1,0 +1,65 @@
+{
+ "items": [
+  {
+   "kind": "shap_explanation",
+   "case_id": "C0160",
+   "explained_class": "benign",
+   "predicted_score_for_class": 1.0,
+   "output_scale": "probability",
+   "base_value": 0.26457,
+   "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+   "top_contributions": [
+    {
+     "feature": "src_bytes",
+     "value": 45000.0,
+     "shap": 0.09648,
+     "direction": "supports"
+    },
+    {
+     "feature": "http_trans_depth",
+     "value": 127.0,
+     "shap": 0.07824,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 1417569.0,
+     "shap": 0.07473,
+     "direction": "supports"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 7273.0,
+     "shap": 0.05971,
+     "direction": "supports"
+    },
+    {
+     "feature": "is_file_transfered",
+     "value": 1.0,
+     "shap": 0.05454,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_ip_bytes",
+     "value": 2942738.0,
+     "shap": 0.04887,
+     "direction": "supports"
+    },
+    {
+     "feature": "service_http",
+     "value": 1.0,
+     "shap": 0.04318,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_ip_bytes",
+     "value": 122968.0,
+     "shap": 0.04007,
+     "direction": "supports"
+    }
+   ],
+   "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+   "evidence_id": "E3.1"
+  }
+ ]
+}

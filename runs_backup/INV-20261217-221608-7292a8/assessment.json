@@ -1,0 +1,44 @@
+{
+  "investigation_id": "INV-20261217-221608-7292a8",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0160",
+    "decision": "insufficient_evidence",
+    "suspected_class": null,
+    "severity": "unknown",
+    "key_findings": [],
+    "model_evidence": {},
+    "security_interpretation": [],
+    "alternative_explanations": [],
+    "limitations": [
+      "Investigation stopped: llm_failure"
+    ],
+    "confidence_note": "No assessment could be produced.",
+    "recommended_response": "Human review required.",
+    "generated_by": "harness_fallback"
+  },
+  "usage": {
+    "stop_reason": "llm_failure",
+    "status": "incomplete",
+    "latency_s": 124.61,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "peak_memory_mb": 747.9,
+    "energy_kwh": 0.0006571364358332699,
+    "cpu_energy_kwh": 0.00032596375138900003,
+    "ram_energy_kwh": 0.0003311726844442698,
+    "energy_duration_s": 124.6,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

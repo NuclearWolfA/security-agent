@@ -10,5 +10,5 @@ show = lambda name, r: print(f"\n== {name}\n" + json.dumps(r["items"][:3], inden
 show("inspect_traffic", tb.inspect_traffic(case))
 det = tb.run_detector(case); show("run_detector", det)
 d = det["items"][0]
-show("explain_prediction", tb.explain_prediction(d["top_record_id"], d["predicted_class"]))
+show("explain_prediction", tb.explain_prediction(case, d["predicted_class"]))
 show("retrieve_knowledge", tb.retrieve_knowledge(f"{d['predicted_class']} attack conn_state"))

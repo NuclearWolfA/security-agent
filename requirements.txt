@@ -1,11 +1,11 @@
-# Python 3.10+ (tested with 3.11+). Pin to the versions in your Kaggle notebook for scikit-learn/lightgbm,
-# otherwise joblib may refuse to load the detector.
-scikit-learn==1.6.1   # MUST match the Kaggle notebook version
+# Python 3.10+.
+# scikit-learn is NOT listed here on purpose: install the exact version your Kaggle notebook used
+# (shown as "sklearn_version" in artifacts/meta.json), otherwise detector.joblib may not load:
+#   pip install scikit-learn==<that version>
 shap
 pandas
 numpy
 joblib
 psutil
 pypdf
-codecarbon            # optional, energy estimates (evaluate.py --energy)
-# lightgbm            # uncomment if your detector is LightGBM
+codecarbon>=3.0         # per-investigation energy (machine-level); runs continue without it

@@ -2,6 +2,7 @@
 MockLLM is a scripted policy used ONLY to smoke-test the harness without a model."""
 import json
 import time
+import urllib.error
 import urllib.request
 
 
@@ -11,9 +12,11 @@ class LLMResponse:
 
 
 class OllamaLLM:
-    def __init__(self, model, url="http://localhost:11434", temperature=0.0, seed=42, num_ctx=8192):
+    def __init__(self, model, url="http://localhost:11434", temperature=0.7, seed=42, num_ctx=6144,
+                 top_p=0.8, top_k=20, num_predict=1536):
         self.model, self.url = model, url.rstrip("/")
-        self.options = {"temperature": temperature, "seed": seed, "num_ctx": num_ctx}
+        self.options = {"temperature": temperature, "top_p": top_p, "top_k": top_k, "seed": seed,
+                        "num_ctx": num_ctx, "num_predict": num_predict}
 
     def info(self):
         """Model identifier, digest, quantisation and parameter count, for the report."""
@@ -26,14 +29,26 @@ class OllamaLLM:
                 "quantization": det.get("quantization_level"), "format": det.get("format"),
                 "license_head": (d.get("license") or "")[:200]}
 
-    def chat(self, messages):
+    def chat(self, messages, attempt=0):
+        # On a retry the seed changes, otherwise the same seed would reproduce the same failed output.
+        opts = {**self.options, "seed": self.options["seed"] + attempt}
         body = {"model": self.model, "messages": messages, "stream": False, "format": "json",
-                "think": False, "options": self.options, "keep_alive": "30m"}
+                "think": False, "options": opts, "keep_alive": "30m"}
         req = urllib.request.Request(f"{self.url}/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
         t = time.perf_counter()
-        with urllib.request.urlopen(req, timeout=1200) as r:
-            d = json.loads(r.read())
+        try:
+            with urllib.request.urlopen(req, timeout=1200) as r:
+                d = json.loads(r.read())
+        except urllib.error.HTTPError as e:      # Ollama explains the problem in the response body
+            body = e.read().decode("utf-8", "replace")[:500]
+            raise RuntimeError(f"Ollama HTTP {e.code}: {body}") from None
+        except urllib.error.URLError as e:
+            raise RuntimeError(f"cannot reach Ollama at {self.url}: {e.reason}. Is Ollama running?") from None
+        if "error" in d:
+            raise RuntimeError(f"Ollama error: {d['error']}")
+        if d.get("done_reason") == "length":
+            raise RuntimeError(f"reply cut off at num_predict={opts['num_predict']} tokens")
         return LLMResponse(d["message"]["content"], d.get("prompt_eval_count", 0), d.get("eval_count", 0),
                            time.perf_counter() - t)
 
@@ -47,7 +62,7 @@ class MockLLM:
     def info(self):
         return {"model": "mock-policy", "note": "scripted test policy, not an LLM"}
 
-    def chat(self, messages):
+    def chat(self, messages, attempt=0):
         obs = [json.loads(m["content"][len("OBSERVATION "):]) for m in messages
                if m["role"] == "user" and m["content"].startswith("OBSERVATION ")]
         case_id = json.loads(messages[1]["content"][len("TASK "):])["case_id"]
@@ -64,7 +79,7 @@ class MockLLM:
             out = act("run_detector", {"case_id": case_id})
         elif "explain_prediction" not in done and "run_detector" in done and failed.count("explain_prediction") < 2:
             d = ev["run_detector"][0]
-            out = act("explain_prediction", {"record_id": d["top_record_id"], "target_class": d["predicted_class"]})
+            out = act("explain_prediction", {"case_id": case_id, "target_class": d["predicted_class"]})
         elif "retrieve_knowledge" not in done and failed.count("retrieve_knowledge") < 2:
             cls = ev["run_detector"][0]["predicted_class"] if "run_detector" in done else "network attack"
             out = act("retrieve_knowledge", {"query": f"{cls} denial of service flooding traffic"})

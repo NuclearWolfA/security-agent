@@ -23,6 +23,7 @@ def build_config(a) -> Config:
     if a.mock: cfg.llm_backend = "mock"
     if a.compact: cfg.compact_observations = True
     if a.disable_tool: cfg.disabled_tools = tuple(a.disable_tool)
+    if a.no_energy: cfg.measure_energy = False
     return cfg
 
 
@@ -34,6 +35,7 @@ def main():
     ap.add_argument("--compact", action="store_true")
     ap.add_argument("--disable-tool", action="append")
     ap.add_argument("--rerun")
+    ap.add_argument("--no-energy", action="store_true", help="turn off CodeCarbon energy measurement")
     ap.add_argument("--list-cases", action="store_true")
     a = ap.parse_args()
 

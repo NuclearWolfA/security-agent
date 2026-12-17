@@ -1,0 +1,25 @@
+{
+ "query": "high http_trans_depth in benign traffic, large dst_ip_bytes in 5G O-RAN",
+ "items": [
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-DATASET",
+   "source_title": "NetsLab 5G O-RAN IDD dataset description",
+   "source": "NetsLab, University College Dublin, dataset page",
+   "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+   "score": 0.3546,
+   "text": "PARAPHRASE, replace with verbatim text from the dataset page or paper (Civciss et al., IEEE GLOBECOM 2025). The dataset contains network flow records captured in a 5G O-RAN testbed with benign traffic and attacks launched against the O-Cloud edge, labelled by attack_category (for example ddos, probe and bruteforce) and attack_type.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-T1498",
+   "source_title": "MITRE ATT&CK T1498 Network Denial of Service",
+   "source": "MITRE ATT&CK Enterprise, technique T1498",
+   "url": "https://attack.mitre.org/techniques/T1498/",
+   "score": 0.0741,
+   "text": "PARAPHRASE, replace with the verbatim description from the URL before submission. Adversaries may perform network denial of service to degrade or block the availability of targeted resources to users. Network DoS can be performed by exhausting the network bandwidth that services rely on, for example by sending a high volume of traffic (direct network flood) or by reflecting and amplifying traffic through third-party servers. Indicators include abnormally high packet and byte rates toward a target and saturation of links.",
+   "evidence_id": "E4.2"
+  }
+ ]
+}

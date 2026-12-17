@@ -1,0 +1,20 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261217-220528-a2d364",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": false,
+    "run_detector": false,
+    "explain_prediction": false,
+    "retrieve_knowledge": false
+  },
+  "all_required_tools_completed": false,
+  "n_cited_evidence_ids": 0,
+  "evidence_resolution_rate": null,
+  "n_claims": 0,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 0,
+  "auto_unsupported_claim_rate": null,
+  "claims": [],
+  "valid": true
+}

@@ -1,0 +1,286 @@
+{
+  "E1.1": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0160",
+      "record_ids": [
+        "R000160"
+      ],
+      "feature": "dst_pkts",
+      "type": "numeric",
+      "observed_value": 2582.0,
+      "benign_median": 851.0,
+      "benign_p05": 0.0,
+      "benign_p95": 2582.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.67,
+      "evidence_id": "E1.1"
+    }
+  },
+  "E1.2": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0160",
+      "record_ids": [
+        "R000160"
+      ],
+      "feature": "http_trans_depth",
+      "type": "numeric",
+      "observed_value": 127.0,
+      "benign_median": 26.0,
+      "benign_p05": 0.0,
+      "benign_p95": 165.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.612,
+      "evidence_id": "E1.2"
+    }
+  },
+  "E1.3": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0160",
+      "record_ids": [
+        "R000160"
+      ],
+      "feature": "src_pkts",
+      "type": "numeric",
+      "observed_value": 820.0,
+      "benign_median": 410.0,
+      "benign_p05": 1.0,
+      "benign_p95": 820.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.501,
+      "evidence_id": "E1.3"
+    }
+  },
+  "E1.4": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0160",
+      "record_ids": [
+        "R000160"
+      ],
+      "feature": "duration",
+      "type": "numeric",
+      "observed_value": 16.5173,
+      "benign_median": 16.5173,
+      "benign_p05": 0.0003,
+      "benign_p95": 128.3412,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.4"
+    }
+  },
+  "E1.5": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0160",
+      "record_ids": [
+        "R000160"
+      ],
+      "feature": "src_bytes",
+      "type": "numeric",
+      "observed_value": 45000.0,
+      "benign_median": 45000.0,
+      "benign_p05": 0.0,
+      "benign_p95": 45000.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.5"
+    }
+  },
+  "E1.6": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0160",
+      "record_ids": [
+        "R000160"
+      ],
+      "feature": "dst_bytes",
+      "type": "numeric",
+      "observed_value": 1417569.0,
+      "benign_median": 1417569.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1417569.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.6"
+    }
+  },
+  "E1.7": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0160",
+      "record_ids": [
+        "R000160"
+      ],
+      "feature": "http_status_error",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 0.0,
+      "benign_p05": 0.0,
+      "benign_p95": 0.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.7"
+    }
+  },
+  "E1.8": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0160",
+      "record_ids": [
+        "R000160"
+      ],
+      "feature": "is_GET_mthd",
+      "type": "numeric",
+      "observed_value": 1.0,
+      "benign_median": 1.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.8"
+    }
+  },
+  "E2.1": {
+    "call_id": "C2",
+    "tool": "run_detector",
+    "data": {
+      "kind": "detector_prediction",
+      "case_id": "C0160",
+      "model_id": "RandomForestClassifier-netslab5goran-v1",
+      "predicted_class": "benign",
+      "class_scores": {
+        "benign": 1.0,
+        "bruteforce": 0.0,
+        "ddos": 0.0,
+        "probe": 0.0
+      },
+      "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+      "n_records": 1,
+      "record_votes": {
+        "benign": 1
+      },
+      "top_record_id": "R000160",
+      "evidence_id": "E2.1"
+    }
+  },
+  "E3.1": {
+    "call_id": "C3",
+    "tool": "explain_prediction",
+    "data": {
+      "kind": "shap_explanation",
+      "record_id": "R000160",
+      "explained_class": "benign",
+      "predicted_score_for_class": 1.0,
+      "output_scale": "probability",
+      "base_value": 0.26457,
+      "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+      "top_contributions": [
+        {
+          "feature": "src_bytes",
+          "value": 45000.0,
+          "shap": 0.09648,
+          "direction": "supports"
+        },
+        {
+          "feature": "http_trans_depth",
+          "value": 127.0,
+          "shap": 0.07824,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_bytes",
+          "value": 1417569.0,
+          "shap": 0.07473,
+          "direction": "supports"
+        },
+        {
+          "feature": "files_total_bytes",
+          "value": 7273.0,
+          "shap": 0.05971,
+          "direction": "supports"
+        },
+        {
+          "feature": "is_file_transfered",
+          "value": 1.0,
+          "shap": 0.05454,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_ip_bytes",
+          "value": 2942738.0,
+          "shap": 0.04887,
+          "direction": "supports"
+        },
+        {
+          "feature": "service_http",
+          "value": 1.0,
+          "shap": 0.04318,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_ip_bytes",
+          "value": 122968.0,
+          "shap": 0.04007,
+          "direction": "supports"
+        }
+      ],
+      "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+      "evidence_id": "E3.1"
+    }
+  },
+  "E4.1": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-DATASET",
+      "source_title": "NetsLab 5G O-RAN IDD dataset description",
+      "source": "NetsLab, University College Dublin, dataset page",
+      "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+      "score": 0.4079,
+      "text": "PARAPHRASE, replace with verbatim text from the dataset page or paper (Civciss et al., IEEE GLOBECOM 2025). The dataset contains network flow records captured in a 5G O-RAN testbed with benign traffic and attacks launched against the O-Cloud edge, labelled by attack_category (for example ddos, probe and bruteforce) and attack_type.",
+      "evidence_id": "E4.1"
+    }
+  },
+  "E4.2": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-T1498",
+      "source_title": "MITRE ATT&CK T1498 Network Denial of Service",
+      "source": "MITRE ATT&CK Enterprise, technique T1498",
+      "url": "https://attack.mitre.org/techniques/T1498/",
+      "score": 0.0398,
+      "text": "PARAPHRASE, replace with the verbatim description from the URL before submission. Adversaries may perform network denial of service to degrade or block the availability of targeted resources to users. Network DoS can be performed by exhausting the network bandwidth that services rely on, for example by sending a high volume of traffic (direct network flood) or by reflecting and amplifying traffic through third-party servers. Indicators include abnormally high packet and byte rates toward a target and saturation of links.",
+      "evidence_id": "E4.2"
+    }
+  }
+}

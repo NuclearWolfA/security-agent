@@ -11,6 +11,7 @@ import psutil
 from .config import Config
 from .llm import MockLLM, OllamaLLM
 from .tools import TOOL_SPECS, Toolbox, ToolError
+from .energy import EnergyMeter
 from .trace import Trace
 
 FINAL_SCHEMA = {
@@ -46,7 +47,7 @@ Assessment format:
 
 Rules:
 1. Before finishing you must have at least one successful call of: {required}.
-2. Use earlier results to pick arguments (e.g. explain the record_id and class the detector returned).
+2. Use earlier results to pick arguments (e.g. explain the class the detector returned, or the runner-up class).
 3. Every claim must cite evidence_ids that appeared in observations. Never invent IDs or numbers.
 4. Conflict rule: if the detector's top class score is below 0.6, or SHAP's top supporting features
    disagree with what inspect_traffic shows (e.g. attack predicted but values are inside benign
@@ -103,7 +104,8 @@ class Agent:
         self.cfg = cfg
         self.tools = Toolbox(cfg)
         self.llm = MockLLM() if cfg.llm_backend == "mock" else OllamaLLM(
-            cfg.llm_model, cfg.ollama_url, cfg.temperature, cfg.seed, cfg.num_ctx)
+            cfg.llm_model, cfg.ollama_url, cfg.temperature, cfg.seed, cfg.num_ctx,
+            top_p=cfg.top_p, top_k=cfg.top_k, num_predict=cfg.num_predict)
 
     def _system(self):
         tools = "\n".join(f"- {n}: {s['description']} args={json.dumps(s['args'])}"
@@ -121,10 +123,6 @@ class Agent:
             return "args must be a JSON object"
         if "case_id" in args and str(args["case_id"]) != str(case_id):
             return f"invalid case_id {args['case_id']!r}: this investigation is for case_id {case_id!r}"
-        if name == "explain_prediction" and "record_id" in args:
-            own = set(self.tools.cases.loc[self.tools.cases.case_id == str(case_id), "record_id"])
-            if str(args["record_id"]) not in own:
-                return f"record_id {args['record_id']!r} is not in case {case_id}; valid record_ids: {sorted(own)[:10]}"
         return None
 
     def _exec_tool(self, trace: Trace, name, args, case_id=None):
@@ -164,7 +162,10 @@ class Agent:
         tokens = {"prompt": 0, "completion": 0}
         n_llm = n_tool = 0
         final, stop_reason = None, None
+        llm_failures = 0
         fail_counts: dict[str, int] = {}
+        # CodeCarbon start-up (hardware detection) happens before t_start so it does not inflate latency
+        meter = EnergyMeter(cfg, project_name=trace.investigation_id, output_dir=trace.dir).start()
         t_start = time.perf_counter()
 
         print(f"Investigation {trace.investigation_id} on case {case_id} with {llm_info.get('model')}; "
@@ -181,9 +182,16 @@ class Agent:
                 # ---- LLM step ----
                 n_llm += 1
                 try:
-                    resp = self.llm.chat(messages)
+                    resp = self.llm.chat(messages, attempt=llm_failures)
                 except Exception as e:
-                    trace.record_event("llm_error", step=n_llm, error=str(e))
+                    err = f"{type(e).__name__}: {e}"
+                    print(f"  [LLM {n_llm}] FAILED: {err}", flush=True)
+                    trace.record_event("llm_error", step=n_llm, error=err)
+                    if llm_failures < 2:              # two retries, each with a new seed (repetition loops, model loading)
+                        llm_failures += 1
+                        print(f"  retry {llm_failures}/2 in 10 s with seed +{llm_failures} ...", flush=True)
+                        time.sleep(10)
+                        continue
                     stop_reason = "llm_failure"
                     break
                 tokens["prompt"] += resp.prompt_tokens
@@ -245,11 +253,12 @@ class Agent:
                          "confidence_note": "No assessment could be produced.",
                          "recommended_response": "Human review required.", "generated_by": "harness_fallback"}
 
+        energy = meter.stop()
         done = {c["tool"] for c in trace.calls if c["status"] == "ok"}
         status = "complete" if all(t in done for t in self._required()) else "incomplete"
         usage = {"stop_reason": stop_reason, "status": status, "latency_s": round(time.perf_counter() - t_start, 2),
                  "llm_calls": n_llm, "tool_calls": n_tool, "prompt_tokens": tokens["prompt"],
-                 "completion_tokens": tokens["completion"], "peak_memory_mb": round(mon.peak_mb, 1)}
+                 "completion_tokens": tokens["completion"], "peak_memory_mb": round(mon.peak_mb, 1), **energy}
         final["case_id"] = case_id
         trace.record_event("end", **usage)
         trace.save_json("assessment.json", {"investigation_id": trace.investigation_id, "label": label,

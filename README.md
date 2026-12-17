@@ -68,12 +68,13 @@ python run_investigation.py --case-id C0007            # real run with qwen3:4b
 python run_investigation.py --rerun runs\INV-...       # reproduce a saved investigation
 python run_investigation.py --case-id C0007 --disable-tool explain_prediction   # diagnostic run
 
-python evaluate.py --cases artifacts\eval_cases.txt --tag baseline --energy
-python evaluate.py --cases artifacts\eval_cases.txt --tag efficient --model qwen3:1.7b --compact --energy
+python evaluate.py --cases artifacts\eval_cases.txt --tag baseline
+python evaluate.py --cases artifacts\eval_cases.txt --tag efficient --model qwen3:1.7b --compact
 python evaluate.py --cases artifacts\eval_cases.txt --tag diag_noshap --disable-tool explain_prediction
 ```
 
-`--mock` is only for testing the plumbing. It is not an LLM and must not appear in reported results.
+Energy is measured per investigation with CodeCarbon (`agent/energy.py`), see section 4b.
+Add `--no-energy` to switch it off. `--mock` is only for testing the plumbing. It is not an LLM and must not appear in reported results.
 
 ## 4. Limits and failure behaviour (`agent/config.py`)
 
@@ -89,6 +90,20 @@ python evaluate.py --cases artifacts\eval_cases.txt --tag diag_noshap --disable-
 * Final answer before all four tools succeeded: rejected unless the decision is `insufficient_evidence`.
 * Unparseable LLM output: logged with `parsed_ok=false`, the LLM is asked to re-send valid JSON.
 * Investigation `status` is `complete` only if each required tool has a successful call.
+
+## 4b. Energy measurement (`agent/energy.py`)
+
+* One CodeCarbon `OfflineEmissionsTracker` per investigation, `tracking_mode="machine"`, sampled every 5 s.
+  Machine-level means the separate Ollama process (the LLM) is inside the boundary.
+* Logged in the trace `end` event, `assessment.json` and `per_case.csv`: `energy_kwh`, CPU and RAM split,
+  `energy_duration_s`, `energy_cpu_mode`, `energy_measurement`, CPU model and TDP. CodeCarbon's raw
+  `emissions.csv` is saved in each `runs/<INV-id>/` folder.
+* `energy_cpu_mode`: `intel_rapl`/`windows_emi`/`intel_power_gadget` = CPU measured from hardware counters;
+  `cpu_load` = TDP x CPU load (modelled); `constant` = fixed share of TDP (modelled). RAM is always modelled.
+* `evaluate.py` sums cases for the batch and reports mean/std/min/max per case.
+* Outside the boundary: CodeCarbon start-up and the gaps between cases (validation, report rendering),
+  screen, Wi-Fi, battery charging losses, Kaggle training and the one-off model download. Inside but not
+  ours: any other program running on the laptop, so close other apps and keep the charger state fixed.
 
 ## 5. Validation (`agent/validate.py`)
 

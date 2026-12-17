@@ -23,13 +23,36 @@ from agent.report import render
 from agent.validate import validate
 
 
+def energy_summary(df):
+    """Per-batch energy from the per-investigation CodeCarbon readings (sum of cases).
+    Time between cases (validation, report rendering, tracker start-up) is outside the boundary."""
+    if "energy_kwh" not in df or df.energy_kwh.isna().all():
+        return {"energy_measurement": "not measured"}
+    e = df.energy_kwh.dropna()
+    first = df.dropna(subset=["energy_kwh"]).iloc[0]
+    return {
+        "energy_cases_measured": int(len(e)),
+        "energy_kwh_batch_total": round(e.sum(), 9),
+        "energy_kwh_per_case_mean": round(e.mean(), 9), "energy_kwh_per_case_std": round(e.std(), 9),
+        "energy_kwh_per_case_min": round(e.min(), 9), "energy_kwh_per_case_max": round(e.max(), 9),
+        "cpu_energy_kwh_batch": round(df.cpu_energy_kwh.sum(), 9), "ram_energy_kwh_batch": round(df.ram_energy_kwh.sum(), 9),
+        "energy_cpu_modes_seen": sorted(df.energy_cpu_mode.dropna().unique().tolist()),
+        "energy_measurement": "; ".join(sorted(df.energy_measurement.dropna().unique())),
+        "energy_cpu_model": first.energy_cpu_model, "energy_cpu_tdp_w": first.energy_cpu_tdp_w,
+        "energy_tracking_mode": first.energy_tracking_mode,
+        "energy_method": "CodeCarbon OfflineEmissionsTracker, tracking_mode=machine, one tracker per investigation "
+                         "(includes the Ollama LLM process and any other load on the machine)",
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", required=True, help="text file, one case_id per line")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--model"); ap.add_argument("--compact", action="store_true")
     ap.add_argument("--mock", action="store_true"); ap.add_argument("--disable-tool", action="append")
-    ap.add_argument("--energy", action="store_true", help="measure with CodeCarbon (pip install codecarbon)")
+    ap.add_argument("--energy", action="store_true", help="kept for compatibility: energy is now measured per case by default")
+    ap.add_argument("--no-energy", action="store_true", help="turn off CodeCarbon energy measurement")
     a = ap.parse_args()
 
     cfg = Config()
@@ -37,17 +60,12 @@ def main():
     if a.compact: cfg.compact_observations = True
     if a.mock: cfg.llm_backend = "mock"
     if a.disable_tool: cfg.disabled_tools = tuple(a.disable_tool)
+    if a.no_energy: cfg.measure_energy = False
     label = "diagnostic" if cfg.disabled_tools else "standard"
     case_ids = [l.strip() for l in open(a.cases) if l.strip()]
     agent = Agent(cfg)
     benign = agent.tools.meta.get("benign_class", "Benign")
 
-    tracker = None
-    if a.energy:
-        from codecarbon import OfflineEmissionsTracker
-        tracker = OfflineEmissionsTracker(country_iso_code="IRL", project_name=a.tag, log_level="error",
-                                          output_dir=str(cfg.runs_dir))
-        tracker.start()
     t0 = time.perf_counter()
     rows = []
     for cid in case_ids:
@@ -59,12 +77,9 @@ def main():
                      "valid": v["valid"], "tools_complete": v["all_required_tools_completed"],
                      "resolution_rate": v["evidence_resolution_rate"], "auto_unsupported_rate": v["auto_unsupported_claim_rate"],
                      **usage})
-        print(cid, dec, pred, usage["latency_s"], "s")
+        e = usage.get("energy_kwh")
+        print(cid, dec, pred, usage["latency_s"], "s", f"{e * 1000:.3f} Wh" if e is not None else "energy n/a")
     batch_s = time.perf_counter() - t0
-    energy_kwh = None
-    if tracker:
-        tracker.stop()
-        energy_kwh = tracker.final_emissions_data.energy_consumed
 
     df = pd.DataFrame(rows)
     labels = pd.read_csv(cfg.artifacts_dir / "labels_hidden.csv", dtype=str)
@@ -86,8 +101,7 @@ def main():
         "mean_prompt_tokens": round(df.prompt_tokens.mean(), 1), "mean_completion_tokens": round(df.completion_tokens.mean(), 1),
         "mean_llm_calls": round(df.llm_calls.mean(), 2), "mean_tool_calls": round(df.tool_calls.mean(), 2),
         "max_peak_memory_mb": df.peak_memory_mb.max(), "batch_seconds": round(batch_s, 1),
-        "energy_kwh_per_case": round(energy_kwh / len(df), 6) if energy_kwh else None,
-        "energy_method": "CodeCarbon OfflineEmissionsTracker (on Windows without Intel Power Gadget/RAPL this is TDP-based, i.e. modelled)" if energy_kwh else "not measured",
+        **energy_summary(df),
     }
     out = Path(cfg.runs_dir) / f"eval_{a.tag}"
     out.mkdir(parents=True, exist_ok=True)

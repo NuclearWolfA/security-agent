@@ -4,7 +4,8 @@ returns {"items": [...], ...}. The harness assigns an evidence ID to every item.
 Expected files in artifacts/ (produced by kaggle_export_cell.py):
   detector.joblib          fitted sklearn-compatible model (or Pipeline) with predict_proba
   meta.json                {"model_id", "classes", "features", "benign_class", "output_scale"}
-  cases.csv                case_id, record_id, <feature columns>   (NO label columns)
+  cases.csv                case_id, <feature columns>   (NO label columns; one row per case.
+                           An old record_id column is ignored if present.)
   benign_reference.json    per-feature stats computed on TRAINING benign rows only
   labels_hidden.csv        case_id, true_class   (used only by evaluate.py, never by tools)
 """
@@ -39,22 +40,19 @@ class Toolbox:
         for c in self.meta.get("categorical", []):     # keep categories as strings, as in training
             self.cases[c] = self.cases[c].astype(str)
         self.cases["case_id"] = self.cases["case_id"].astype(str)
-        self.cases["record_id"] = self.cases["record_id"].astype(str)
+        if "record_id" in self.cases.columns:          # older exports: redundant with case_id, ignore it
+            self.cases = self.cases.drop(columns="record_id")
         self.ref = json.loads((a / "benign_reference.json").read_text())
         self._explainer = None
         self._kb = None
 
     # ------------------------------------------------------------------ helpers
-    def _rows(self, case_id=None, record_ids=None):
-        df = self.cases
-        if record_ids:
-            out = df[df["record_id"].isin([str(r) for r in record_ids])]
-        elif case_id is not None:
-            out = df[df["case_id"] == str(case_id)]
-        else:
-            raise ToolError("give case_id or record_ids")
+    def _rows(self, case_id):
+        if case_id is None or str(case_id).strip() == "":
+            raise ToolError("case_id is required")
+        out = self.cases[self.cases["case_id"] == str(case_id)]
         if out.empty:
-            raise ToolError(f"no records found for case_id={case_id} record_ids={record_ids}")
+            raise ToolError(f"no records found for case_id={case_id}")
         return out
 
     def _proba(self, X: pd.DataFrame):
@@ -109,13 +107,11 @@ class Toolbox:
         top = stats[: (5 if self.cfg.compact_observations else 8)] if not features else stats
         return {
             "summary": {"case_id": case_id, "n_records": int(len(rows)),
-                        "record_ids": rows["record_id"].head(max_records).tolist(),
                         **({"ignored_unknown_features": unknown} if unknown else {}),
                         "reference": "benign training rows only. numeric: deviation_score = (value - benign_median)/(p95-p05); "
                              "categorical: deviation_score = 1 - benign share of this value / benign share of the most common value "
                              "(0 = as common as the usual benign value, near 1 = rare or unseen in benign)"},
-            "items": [{"kind": "traffic_observation", "case_id": case_id,
-                       "record_ids": rows["record_id"].head(max_records).tolist(), **s} for s in top],
+            "items": [{"kind": "traffic_observation", "case_id": case_id, **s} for s in top],
         }
 
     # ------------------------------------------------------------------ tool 2
@@ -125,17 +121,16 @@ class Toolbox:
         P = self._proba(rows)
         mean_p = P.mean(axis=0)
         per_rec = []
-        for rid, p in zip(rows["record_id"], P):
+        for i, p in enumerate(P):
             k = int(np.argmax(p))
-            per_rec.append({"record_id": rid, "predicted_class": self.classes[k], "score": self._r(p[k])})
+            per_rec.append({"row": i, "predicted_class": self.classes[k], "score": self._r(p[k])})
         votes = pd.Series([r["predicted_class"] for r in per_rec]).value_counts().to_dict()
         k = int(np.argmax(mean_p))
         item = {"kind": "detector_prediction", "case_id": case_id, "model_id": self.meta["model_id"],
                 "predicted_class": self.classes[k],
                 "class_scores": {c: self._r(s) for c, s in zip(self.classes, mean_p)},
                 "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
-                "n_records": len(per_rec), "record_votes": votes,
-                "top_record_id": per_rec[int(np.argmax(P[:, k]))]["record_id"]}
+                "n_records": len(per_rec), "record_votes": votes}
         if len(per_rec) > 1 and not self.cfg.compact_observations:
             item["per_record"] = per_rec[:10]
         return {"items": [item]}
@@ -152,9 +147,9 @@ class Toolbox:
             self._explainer = shap.TreeExplainer(est)
         return self._explainer
 
-    def explain_prediction(self, record_id: str, target_class: str | None = None, top_k: int = 8):
-        """Local TreeSHAP explanation of one record for one class."""
-        rows = self._rows(record_ids=[record_id])
+    def explain_prediction(self, case_id: str, target_class: str | None = None, top_k: int = 8):
+        """Local TreeSHAP explanation of the case's record for one class."""
+        rows = self._rows(case_id)
         expl = self._get_explainer()
         X = rows[self.features]
         names = list(self.features)
@@ -166,11 +161,14 @@ class Toolbox:
                 names = [re.sub(r"^[a-z]+__", "", n) for n in self._pre.get_feature_names_out()]
             except Exception:
                 names = [f"f{i}" for i in range(np.asarray(X).shape[1])]
-        p = self._proba(rows)[0]
-        cls = target_class if target_class is not None else self.classes[int(np.argmax(p))]
+        P = self._proba(rows)
+        cls = target_class if target_class is not None else self.classes[int(np.argmax(P.mean(axis=0)))]
         if cls not in self.classes:
             raise ToolError(f"unknown class {cls}; valid: {self.classes}")
         ci = self.classes.index(cls)
+        r = int(np.argmax(P[:, ci]))                 # one row per case; with several, explain the strongest
+        rows, p = rows.iloc[[r]], P[r]
+        X = X.iloc[[r]] if hasattr(X, "iloc") else X[[r]]
         sv = expl.shap_values(X)
         if isinstance(sv, list):                      # older shap: list per class
             vals = np.asarray(sv[ci])[0]
@@ -184,7 +182,7 @@ class Toolbox:
         contribs = [{"feature": names[i], "value": self._r(xv[i]), "shap": self._r(vals[i], 5),
                      "direction": "supports" if vals[i] > 0 else "opposes"} for i in order]
         return {"items": [{
-            "kind": "shap_explanation", "record_id": str(record_id), "explained_class": cls,
+            "kind": "shap_explanation", "case_id": str(case_id), "explained_class": cls,
             "predicted_score_for_class": self._r(p[ci]),
             "output_scale": self.meta.get("output_scale", "probability"),
             "base_value": self._r(base, 5), "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
@@ -222,18 +220,18 @@ class Toolbox:
 
 TOOL_SPECS = {
     "inspect_traffic": {
-        "description": "Return the case's record IDs and its most deviant feature values compared with "
+        "description": "Return the case's most deviant feature values compared with "
                        "benign training statistics. Optionally restrict to named features.",
         "args": {"case_id": "str (required)", "features": "list[str] (optional)"},
     },
     "run_detector": {
         "description": "Run the trained intrusion detector on the case; returns predicted class, "
-                       "class scores, model_id and the record that scored highest.",
+                       "class scores and model_id.",
         "args": {"case_id": "str (required)"},
     },
     "explain_prediction": {
-        "description": "SHAP explanation of one record for a class: features supporting/opposing it.",
-        "args": {"record_id": "str (required)", "target_class": "str (optional, default predicted)"},
+        "description": "SHAP explanation of the case for a class: features supporting/opposing it.",
+        "args": {"case_id": "str (required)", "target_class": "str (optional, default predicted)"},
     },
     "retrieve_knowledge": {
         "description": "Search local security knowledge (MITRE ATT&CK, guidance, papers). Returns passages "

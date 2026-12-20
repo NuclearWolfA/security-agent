@@ -1,0 +1,70 @@
+{
+  "investigation_id": "INV-20261220-144856-7f20f2",
+  "label": "diagnostic",
+  "assessment": {
+    "case_id": "C0265",
+    "decision": "insufficient_evidence",
+    "suspected_class": "null",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "src_ip_bytes is 52.0 (below benign p05 of 81.0)",
+        "evidence_ids": [
+          "E1.9"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "benign",
+      "output_scale": "probability",
+      "supporting_features": [],
+      "opposing_features": [],
+      "evidence_ids": []
+    },
+    "security_interpretation": [
+      {
+        "claim": "Low src_ip_bytes may indicate header-only traffic like SYN/RST packets",
+        "passage_ids": [
+          "KB-ZEEK-BYTES"
+        ],
+        "evidence_ids": [
+          "E5.2"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "The case could be a legitimate short-lived connection with minimal traffic",
+      "The low src_ip_bytes value might be a normal variant in this testbed"
+    ],
+    "limitations": [
+      "explain_prediction tool unavailable",
+      "No SHAP explanation for model's decision"
+    ],
+    "confidence_note": "Classifier score (0.7459) indicates high confidence in benign classification",
+    "recommended_response": "Monitor for further activity; no immediate action required"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "incomplete",
+    "latency_s": 1515.68,
+    "llm_calls": 9,
+    "tool_calls": 7,
+    "prompt_tokens": 31426,
+    "completion_tokens": 1969,
+    "peak_memory_mb": 203.1,
+    "energy_kwh": 0.007978855133333787,
+    "cpu_energy_kwh": 0.003822168533889,
+    "ram_energy_kwh": 0.004156686599444784,
+    "energy_duration_s": 1515.67,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

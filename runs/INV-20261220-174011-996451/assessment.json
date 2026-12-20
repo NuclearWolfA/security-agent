@@ -1,0 +1,76 @@
+{
+  "investigation_id": "INV-20261220-174011-996451",
+  "label": "diagnostic",
+  "assessment": {
+    "case_id": "C0384",
+    "decision": "insufficient_evidence",
+    "suspected_class": "null",
+    "severity": "unknown",
+    "key_findings": [
+      {
+        "claim": "The connection state 'REJ' and history 'Sr' are rare in benign traffic",
+        "evidence_ids": [
+          "E1.5",
+          "E1.6"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "predict_proba",
+      "supporting_features": [
+        "conn_state",
+        "history"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E5.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Legitimate health checks and monitoring probes are common in O-RAN testbeds",
+        "passage_ids": [
+          "KB-BENIGN-ALT"
+        ],
+        "evidence_ids": [
+          "E4.2"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Legitimate health checks in O-RAN infrastructure",
+      "Monitoring probes from network management tools"
+    ],
+    "limitations": [
+      "explain_prediction tool unavailable",
+      "No explicit evidence of malicious intent in the traffic"
+    ],
+    "confidence_note": "Predicted probability: 99.11% (not certainty of the assessment)",
+    "recommended_response": "Monitor for additional traffic patterns; no immediate action needed"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "incomplete",
+    "latency_s": 1628.12,
+    "llm_calls": 9,
+    "tool_calls": 6,
+    "prompt_tokens": 31301,
+    "completion_tokens": 2096,
+    "peak_memory_mb": 123.1,
+    "energy_kwh": 0.008623386111389346,
+    "cpu_energy_kwh": 0.004142718755556002,
+    "ram_energy_kwh": 0.004480667355833345,
+    "energy_duration_s": 1628.09,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

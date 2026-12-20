@@ -222,6 +222,12 @@ class Agent:
                         continue
                     final, stop_reason = msg["final"], "final_answer"
                     break
+                if msg.get("action") in (None, "none", "final"):
+                    if msg.get("action") == "final":
+                        msg = {"final": msg.get("args", {})}
+                    else:
+                        messages.append({"role": "user", "content": "No tool named. If done, reply with {\"final\": {...}} only."})
+                        continue
                 # ---- tool action ----
                 name, args = msg.get("action"), msg.get("args", {})
                 if n_tool >= B.max_tool_calls:

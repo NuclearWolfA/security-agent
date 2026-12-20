@@ -1,0 +1,332 @@
+{
+  "E1.1": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "duration",
+      "type": "numeric",
+      "observed_value": 332.4347,
+      "benign_median": 16.5173,
+      "benign_p05": 0.0003,
+      "benign_p95": 128.3412,
+      "outside_benign_p05_p95": true,
+      "position": "above benign p95",
+      "deviation_score": 2.462,
+      "evidence_id": "E1.1"
+    }
+  },
+  "E1.2": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "is_GET_mthd",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E1.2"
+    }
+  },
+  "E1.3": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "is_file_transfered",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E1.3"
+    }
+  },
+  "E1.4": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "history",
+      "type": "categorical",
+      "observed_value": "ShADTadtTtFf",
+      "benign_share_of_that_value": 0.0,
+      "benign_most_common": "ShADadtTFf",
+      "rare_in_benign": true,
+      "deviation_score": 1.0,
+      "evidence_id": "E1.4"
+    }
+  },
+  "E1.5": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "dst_bytes",
+      "type": "numeric",
+      "observed_value": 3379.0,
+      "benign_median": 1417569.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1417569.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.998,
+      "evidence_id": "E1.5"
+    }
+  },
+  "E1.6": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "service",
+      "type": "categorical",
+      "observed_value": "ssl",
+      "benign_share_of_that_value": 0.051,
+      "benign_most_common": "http",
+      "rare_in_benign": false,
+      "deviation_score": 0.92,
+      "evidence_id": "E1.6"
+    }
+  },
+  "E1.7": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "src_bytes",
+      "type": "numeric",
+      "observed_value": 3935.0,
+      "benign_median": 45000.0,
+      "benign_p05": 0.0,
+      "benign_p95": 45000.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.913,
+      "evidence_id": "E1.7"
+    }
+  },
+  "E1.8": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "files_total_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 7221.0,
+      "benign_p05": 0.0,
+      "benign_p95": 10415.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.693,
+      "evidence_id": "E1.8"
+    }
+  },
+  "E1.9": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "dst_ip_bytes",
+      "type": "numeric",
+      "observed_value": 9190.0,
+      "benign_median": 1453769.0,
+      "benign_p05": 0.0,
+      "benign_p95": 2942738.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.491,
+      "evidence_id": "E1.9"
+    }
+  },
+  "E1.10": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "src_pkts",
+      "type": "numeric",
+      "observed_value": 58.0,
+      "benign_median": 410.0,
+      "benign_p05": 1.0,
+      "benign_p95": 820.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.43,
+      "evidence_id": "E1.10"
+    }
+  },
+  "E1.11": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "src_ip_bytes",
+      "type": "numeric",
+      "observed_value": 10228.0,
+      "benign_median": 61484.0,
+      "benign_p05": 81.0,
+      "benign_p95": 122968.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.417,
+      "evidence_id": "E1.11"
+    }
+  },
+  "E1.12": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "http_trans_depth",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 26.0,
+      "benign_p05": 0.0,
+      "benign_p95": 165.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.158,
+      "evidence_id": "E1.12"
+    }
+  },
+  "E1.13": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "missed_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 0.0,
+      "benign_p05": 0.0,
+      "benign_p95": 0.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.13"
+    }
+  },
+  "E1.14": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "http_status_error",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 0.0,
+      "benign_p05": 0.0,
+      "benign_p95": 0.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.14"
+    }
+  },
+  "E1.15": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "proto",
+      "type": "categorical",
+      "observed_value": "tcp",
+      "benign_share_of_that_value": 0.809,
+      "benign_most_common": "tcp",
+      "rare_in_benign": false,
+      "deviation_score": 0.0,
+      "evidence_id": "E1.15"
+    }
+  },
+  "E1.16": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "conn_state",
+      "type": "categorical",
+      "observed_value": "SF",
+      "benign_share_of_that_value": 0.885,
+      "benign_most_common": "SF",
+      "rare_in_benign": false,
+      "deviation_score": 0.0,
+      "evidence_id": "E1.16"
+    }
+  },
+  "E2.1": {
+    "call_id": "C2",
+    "tool": "run_detector",
+    "data": {
+      "kind": "detector_prediction",
+      "case_id": "C0316",
+      "model_id": "RandomForestClassifier-netslab5goran-v1",
+      "predicted_class": "bruteforce",
+      "class_scores": {
+        "benign": 0.1696,
+        "bruteforce": 0.6576,
+        "ddos": 0.1624,
+        "probe": 0.0104
+      },
+      "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+      "n_records": 1,
+      "record_votes": {
+        "bruteforce": 1
+      },
+      "evidence_id": "E2.1"
+    }
+  },
+  "E4.1": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-DATASET",
+      "source_title": "NetsLab 5G O-RAN IDD dataset",
+      "source": "NetsLab 5G O-RAN IDD dataset",
+      "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+      "score": 0.3277,
+      "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including benign traffic and attacks such as ddos, probe and bruteforce, launched against services in the O-Cloud edge. Reference: Civciss et al., IEEE GLOBECOM 2025.",
+      "evidence_id": "E4.1"
+    }
+  },
+  "E4.2": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-FAITH-p6-5",
+      "source_title": "Jacovi and Goldberg, Towards Faithfully Interpretable NLP Systems (ACL 2020)",
+      "source": "Jacovi and Goldberg, Towards Faithfully Interpretable NLP Systems (ACL 2020), page 6",
+      "url": "https://aclanthology.org/2020.acl-main.386/",
+      "score": 0.0354,
+      "text": "Yoav Goldberg. 2018. Understanding convolutional neural networks for text classi\ufb01cation. In Proceedings of the 2018 EMNLP Workshop BlackboxNLP: Analyzing and In- terpreting Neural Networks for NLP, pages 56\u201365. Sarthak Jain and Byron C. Wallace. 2019. Attention is not explanation. In Proceedings of the 2019 Con- ference of the North American Chapter of the Asso- ciation for Computational Linguistics: Human Lan- guage Technologies, NAACL-HLT 2019, Minneapo- lis, MN, USA, June 2-7, 2019, Volume 1 (Long and Short Papers) , pages 3543\u20133556. Association for Computational Linguistics. Harmanpreet Ka",
+      "evidence_id": "E4.2"
+    }
+  }
+}

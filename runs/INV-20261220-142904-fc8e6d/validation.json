@@ -1,0 +1,68 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261220-142904-fc8e6d",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": false,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": false,
+  "n_cited_evidence_ids": 5,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 5,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 1,
+  "auto_unsupported_claim_rate": 0.2,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "duration is 0.0, below benign p05 (0.0003)",
+      "evidence_ids": [
+        "E1.13"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "conn_state is 'S0' with deviation_score 0.94",
+      "evidence_ids": [
+        "E1.5"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "history is 'S' with deviation_score 0.921",
+      "evidence_ids": [
+        "E1.6"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "model_evidence",
+      "claim": "duration conn_state history",
+      "evidence_ids": [
+        "E5.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "security_interpretation",
+      "claim": "Short connections with RST (S0) can be legitimate health checks",
+      "evidence_ids": [
+        "E4.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": [
+        0.0
+      ]
+    }
+  ],
+  "valid": true
+}

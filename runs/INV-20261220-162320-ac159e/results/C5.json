@@ -1,0 +1,79 @@
+{
+ "summary": {
+  "case_id": "C0189",
+  "n_records": 1,
+  "reference": "benign training rows only. numeric: deviation_score = (value - benign_median)/(p95-p05); categorical: deviation_score = 1 - benign share of this value / benign share of the most common value (0 = as common as the usual benign value, near 1 = rare or unseen in benign)"
+ },
+ "items": [
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0189",
+   "feature": "is_file_transfered",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 1.0,
+   "benign_p05": 0.0,
+   "benign_p95": 1.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": -1.0,
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0189",
+   "feature": "is_GET_mthd",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 1.0,
+   "benign_p05": 0.0,
+   "benign_p95": 1.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": -1.0,
+   "evidence_id": "E5.2"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0189",
+   "feature": "files_total_bytes",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 7221.0,
+   "benign_p05": 0.0,
+   "benign_p95": 10415.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": -0.693,
+   "evidence_id": "E5.3"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0189",
+   "feature": "http_trans_depth",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 26.0,
+   "benign_p05": 0.0,
+   "benign_p95": 165.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": -0.158,
+   "evidence_id": "E5.4"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0189",
+   "feature": "http_status_error",
+   "type": "numeric",
+   "observed_value": 0.0,
+   "benign_median": 0.0,
+   "benign_p05": 0.0,
+   "benign_p95": 0.0,
+   "outside_benign_p05_p95": false,
+   "position": "within benign p05-p95",
+   "deviation_score": 0.0,
+   "evidence_id": "E5.5"
+  }
+ ]
+}

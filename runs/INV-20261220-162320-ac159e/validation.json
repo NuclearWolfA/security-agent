@@ -1,0 +1,63 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261220-162320-ac159e",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": false,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": false,
+  "n_cited_evidence_ids": 10,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 4,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "src_bytes=0.0, dst_bytes=0.0, duration=0.0026",
+      "evidence_ids": [
+        "E1.1",
+        "E1.2",
+        "E1.4"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "All HTTP features are 0.0",
+      "evidence_ids": [
+        "E5.1",
+        "E5.2",
+        "E5.3",
+        "E5.4",
+        "E5.5"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "model_evidence",
+      "claim": "src_bytes dst_bytes duration",
+      "evidence_ids": [
+        "E7.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "security_interpretation",
+      "claim": "Probe attacks (e.g., health checks) can have low traffic patterns",
+      "evidence_ids": [
+        "E6.2"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    }
+  ],
+  "valid": true
+}

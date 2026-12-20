@@ -1,0 +1,84 @@
+{
+  "investigation_id": "INV-20261220-164455-a1ff31",
+  "label": "diagnostic",
+  "assessment": {
+    "case_id": "C0272",
+    "decision": "insufficient_evidence",
+    "suspected_class": "null",
+    "severity": "unknown",
+    "key_findings": [
+      {
+        "claim": "Detector predicts 'probe' with 99.74% confidence",
+        "evidence_ids": [
+          "E5.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "predict_proba",
+      "supporting_features": [
+        "conn_state",
+        "history"
+      ],
+      "opposing_features": [
+        "src_bytes",
+        "dst_bytes",
+        "is_GET_mthd",
+        "is_file_transfered"
+      ],
+      "evidence_ids": [
+        "E1.5",
+        "E1.6",
+        "E1.1",
+        "E1.2",
+        "E1.3",
+        "E1.4"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probe attacks involve short-lived connections that send packets to test network responses",
+        "passage_ids": [
+          "KB-T1498.001"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with a short session (e.g., quick API calls)"
+    ],
+    "limitations": [
+      "explain_prediction tool unavailable, so model behavior not fully explained",
+      "No specific feature values for probe attacks in this context"
+    ],
+    "confidence_note": "Detector confidence score (99.74%) is high, but without explain_prediction, cannot confirm the cause",
+    "recommended_response": "Monitor for repeated probe attempts; block IP addresses with high probe activity"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "incomplete",
+    "latency_s": 1459.07,
+    "llm_calls": 8,
+    "tool_calls": 5,
+    "prompt_tokens": 27291,
+    "completion_tokens": 1875,
+    "peak_memory_mb": 188.3,
+    "energy_kwh": 0.007718672424998866,
+    "cpu_energy_kwh": 0.0037120596705549993,
+    "ram_energy_kwh": 0.004006612754443873,
+    "energy_duration_s": 1459.05,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

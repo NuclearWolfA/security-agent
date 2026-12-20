@@ -1,0 +1,46 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261220-144856-7f20f2",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": false,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": false,
+  "n_cited_evidence_ids": 2,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 3,
+  "claims_without_citation": 1,
+  "claims_with_numbers_not_in_cited_evidence": 0,
+  "auto_unsupported_claim_rate": 0.333,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "src_ip_bytes is 52.0 (below benign p05 of 81.0)",
+      "evidence_ids": [
+        "E1.9"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "model_evidence",
+      "claim": "",
+      "evidence_ids": [],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "security_interpretation",
+      "claim": "Low src_ip_bytes may indicate header-only traffic like SYN/RST packets",
+      "evidence_ids": [
+        "E5.2"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    }
+  ],
+  "valid": true
+}

@@ -1,0 +1,88 @@
+{
+  "investigation_id": "INV-20261220-142904-fc8e6d",
+  "label": "diagnostic",
+  "assessment": {
+    "case_id": "C0147",
+    "decision": "insufficient_evidence",
+    "suspected_class": "null",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "duration is 0.0, below benign p05 (0.0003)",
+        "evidence_ids": [
+          "E1.13"
+        ]
+      },
+      {
+        "claim": "conn_state is 'S0' with deviation_score 0.94",
+        "evidence_ids": [
+          "E1.5"
+        ]
+      },
+      {
+        "claim": "history is 'S' with deviation_score 0.921",
+        "evidence_ids": [
+          "E1.6"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "duration",
+        "conn_state",
+        "history"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E5.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Short connections with RST (S0) can be legitimate health checks",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Legitimate health check by a service",
+      "Client retrying a connection"
+    ],
+    "limitations": [
+      "Model score for probe is low (0.3907)",
+      "No specific evidence for attack in this case"
+    ],
+    "confidence_note": "Model score 0.3907 is not high; this is not a strong indicator of attack",
+    "recommended_response": "Monitor for further traffic patterns; investigate if this is a health check"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "incomplete",
+    "latency_s": 1184.36,
+    "llm_calls": 6,
+    "tool_calls": 5,
+    "prompt_tokens": 18504,
+    "completion_tokens": 1491,
+    "peak_memory_mb": 332.8,
+    "energy_kwh": 0.0062451427744447344,
+    "cpu_energy_kwh": 0.0030188568397230007,
+    "ram_energy_kwh": 0.0032262859347217355,
+    "energy_duration_s": 1184.33,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

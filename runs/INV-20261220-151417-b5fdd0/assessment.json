@@ -1,0 +1,81 @@
+{
+  "investigation_id": "INV-20261220-151417-b5fdd0",
+  "label": "diagnostic",
+  "assessment": {
+    "case_id": "C0332",
+    "decision": "attack",
+    "suspected_class": "bruteforce",
+    "severity": "medium",
+    "key_findings": [
+      {
+        "claim": "Service is FTP (rare in benign traffic)",
+        "evidence_ids": [
+          "E1.4"
+        ]
+      },
+      {
+        "claim": "History value 'ShAdDaFf' is rare in benign traffic",
+        "evidence_ids": [
+          "E1.5"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "bruteforce",
+      "output_scale": "probability",
+      "supporting_features": [
+        "service=ftp",
+        "history=ShAdDaFf"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E6.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "FTP service with unusual history patterns indicates brute-force attempts on 5G O-RAN",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E1.4",
+          "E1.5"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with rare service types (e.g., FTP) due to testing"
+    ],
+    "limitations": [
+      "Explain prediction tool unavailable",
+      "No direct evidence of actual login attempts"
+    ],
+    "confidence_note": "Classifier confidence: 0.9993 (high probability)",
+    "recommended_response": "Block FTP service and monitor for login attempts"
+  },
+  "usage": {
+    "stop_reason": "token_budget",
+    "status": "incomplete",
+    "latency_s": 2804.32,
+    "llm_calls": 11,
+    "tool_calls": 6,
+    "prompt_tokens": 42458,
+    "completion_tokens": 3237,
+    "peak_memory_mb": 200.3,
+    "energy_kwh": 0.014808486674998173,
+    "cpu_energy_kwh": 0.007111631743611,
+    "ram_energy_kwh": 0.007696854931387182,
+    "energy_duration_s": 2804.3,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

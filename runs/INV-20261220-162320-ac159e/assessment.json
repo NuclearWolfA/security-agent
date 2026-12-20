@@ -1,0 +1,88 @@
+{
+  "investigation_id": "INV-20261220-162320-ac159e",
+  "label": "diagnostic",
+  "assessment": {
+    "case_id": "C0189",
+    "decision": "insufficient_evidence",
+    "suspected_class": "probe",
+    "severity": "low",
+    "key_findings": [
+      {
+        "claim": "src_bytes=0.0, dst_bytes=0.0, duration=0.0026",
+        "evidence_ids": [
+          "E1.1",
+          "E1.2",
+          "E1.4"
+        ]
+      },
+      {
+        "claim": "All HTTP features are 0.0",
+        "evidence_ids": [
+          "E5.1",
+          "E5.2",
+          "E5.3",
+          "E5.4",
+          "E5.5"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "ddos",
+      "output_scale": "probability",
+      "supporting_features": [],
+      "opposing_features": [
+        "src_bytes",
+        "dst_bytes",
+        "duration"
+      ],
+      "evidence_ids": [
+        "E7.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probe attacks (e.g., health checks) can have low traffic patterns",
+        "passage_ids": [
+          "KB-BENIGN-ALT"
+        ],
+        "evidence_ids": [
+          "E6.2"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic (health checks or monitoring probes)",
+      "Model misclassification due to low traffic patterns"
+    ],
+    "limitations": [
+      "explain_prediction tool unavailable",
+      "No SHAP explanation to validate model's reasoning"
+    ],
+    "confidence_note": "Model predicts ddos with 99% confidence, but evidence suggests low traffic patterns typical for benign probes",
+    "recommended_response": "Investigate if the connection is a health check or monitoring probe"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "incomplete",
+    "latency_s": 1290.88,
+    "llm_calls": 9,
+    "tool_calls": 7,
+    "prompt_tokens": 26048,
+    "completion_tokens": 1758,
+    "peak_memory_mb": 201.6,
+    "energy_kwh": 0.006835959561388617,
+    "cpu_energy_kwh": 0.003276121289722001,
+    "ram_energy_kwh": 0.003559838271666617,
+    "energy_duration_s": 1290.86,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

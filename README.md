@@ -27,7 +27,15 @@ checks the final assessment against the trace.
              assessment.json, validation.json, incident_report.md
 ```
 
-## 1. Export the model from Kaggle (once)
+## 1. Train the detector and export the model (Kaggle, once)
+
+`notebook/train_detector.ipynb` is the Kaggle notebook that prepares the data and trains the detector:
+it loads NetsLab-5G-ORAN-IDD (`Network_Dataset.csv`), keeps benign/bruteforce/ddos/probe, samples
+25,000 rows per class (seed 42), makes a 70/15/15 split that groups identical rows, trains the
+Random Forest (100 trees, depth 20) and reports validation and test metrics. Run it on Kaggle with
+the dataset attached, then export the artifacts as below.
+
+### Export
 
 1. Add `kaggle_export_cell.py` as the last cell of the Kaggle training notebook. It reloads `rf_model.joblib` and `splits.joblib`, uses the TEST split, the
    classes benign/bruteforce/ddos/probe and the 13 numeric + 4 categorical features.

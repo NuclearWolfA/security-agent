@@ -1,0 +1,33 @@
+{
+ "summary": {
+  "case_id": "C0332",
+  "n_records": 1,
+  "reference": "benign training rows only. numeric: deviation_score = (value - benign_median)/(p95-p05); categorical: deviation_score = 1 - benign share of this value / benign share of the most common value (0 = as common as the usual benign value, near 1 = rare or unseen in benign)"
+ },
+ "items": [
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0332",
+   "feature": "service",
+   "type": "categorical",
+   "observed_value": "ftp",
+   "benign_share_of_that_value": 0.0,
+   "benign_most_common": "http",
+   "rare_in_benign": true,
+   "deviation_score": 1.0,
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0332",
+   "feature": "conn_state",
+   "type": "categorical",
+   "observed_value": "SF",
+   "benign_share_of_that_value": 0.885,
+   "benign_most_common": "SF",
+   "rare_in_benign": false,
+   "deviation_score": 0.0,
+   "evidence_id": "E5.2"
+  }
+ ]
+}

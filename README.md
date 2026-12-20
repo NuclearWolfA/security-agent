@@ -19,7 +19,7 @@ checks the final assessment against the trace.
                  +----------------+-------------+-----+          |
                  v                v             v                v
           inspect_traffic   run_detector  explain_prediction  retrieve_knowledge
-          (vs benign train  (your Kaggle  (TreeSHAP on the   (TF-IDF over local
+          (vs benign train  (Kaggle RF   (TreeSHAP on the   (TF-IDF over local
            reference)        model)        detector)          MITRE + papers)
                  \________________\_____________\_______________/
                                    v
@@ -29,8 +29,7 @@ checks the final assessment against the trace.
 
 ## 1. Export the model from Kaggle (once)
 
-1. Open your Kaggle notebook and add `kaggle_export_cell.py` as the last cell. It is already set up
-   for your notebook: it reloads `rf_model.joblib` and `splits.joblib`, uses the TEST split, the
+1. Add `kaggle_export_cell.py` as the last cell of the Kaggle training notebook. It reloads `rf_model.joblib` and `splits.joblib`, uses the TEST split, the
    classes benign/bruteforce/ddos/probe and the 13 numeric + 4 categorical features.
 2. Run it and download `artifacts.zip` from the Output panel. Unzip into `security-agent/artifacts/`.
 3. `meta.json` records the Kaggle `sklearn_version`. Install exactly that version locally
@@ -42,7 +41,7 @@ What it writes, and who can read it:
 |---|---|---|
 | detector.joblib, meta.json | tools | model, class list, feature list, model ID, SHAP output scale |
 | benign_reference.json | inspect_traffic | median/p05/p95 per feature from **training benign rows only** |
-| cases.csv | tools | test records grouped into cases, neutral IDs `C0001`/`R000001`, **no labels** |
+| cases.csv | tools | one test record per case, neutral ID `C0001`, **no labels, uid or IPs** |
 | labels_hidden.csv, test_predictions.csv, eval_cases.txt | evaluate.py only | true class per case, detector predictions, fixed 20+ case subset incl. misclassified and low-score cases |
 
 The toolbox refuses to start if `cases.csv` contains a column that looks like a label.
@@ -62,11 +61,11 @@ python build_kb.py        # builds knowledge/passages.jsonl
 
 ```powershell
 python tests/test_tools.py                             # each tool on its own, no LLM
-python run_investigation.py --case-id C0007 --mock     # harness test with a scripted policy, no LLM
+python run_investigation.py --case-id C0332 --mock     # harness test with a scripted policy, no LLM
 python run_investigation.py --list-cases
-python run_investigation.py --case-id C0007            # real run with qwen3:4b
+python run_investigation.py --case-id C0332            # real run with qwen3:4b
 python run_investigation.py --rerun runs\INV-...       # reproduce a saved investigation
-python run_investigation.py --case-id C0007 --disable-tool explain_prediction   # diagnostic run
+python run_investigation.py --case-id C0332 --disable-tool explain_prediction   # diagnostic run
 
 python evaluate.py --cases artifacts\eval_cases.txt --tag baseline
 python evaluate.py --cases artifacts\eval_cases.txt --tag efficient --model qwen3:1.7b --compact
@@ -83,7 +82,7 @@ Add `--no-energy` to switch it off. `--mock` is only for testing the plumbing. I
 | tool calls | 10 | LLM is told to give its final assessment |
 | LLM calls | 12 | one forced "final now" turn, then harness fallback = `insufficient_evidence` |
 | total tokens | 40 000 | same as above |
-| wall time | 900 s | same as above |
+| wall time | 2 400 s | same as above |
 | retries per tool | 1 | further calls refused; LLM must note the gap in limitations |
 
 * Unknown tool, bad arguments, unknown record or class: logged as `status=error`, the error is returned as the observation, the LLM may retry.
@@ -111,12 +110,4 @@ Checks required tool completion, that every cited evidence ID and passage ID res
 result, that result files still match their SHA-256 in the trace, and flags numbers in a claim
 that do not appear in the evidence that claim cites. The automatic unsupported-claim rate is
 (claims without citations + claims with numbers not found in cited evidence) / claims. It is a
-lower bound: factual support still needs the manual audit (Part 4.1).
-
-## 6. Things to change before submission
-
-* `knowledge/manual_passages.jsonl` has MITRE entries written as **paraphrases**. Replace each
-  `text` with the verbatim description from its URL, set `"verbatim": true`, and add the dataset
-  paper and CISA/NIST DDoS guidance PDFs via `knowledge/sources.json`.
-* Pick the MITRE techniques that match the attack classes you selected.
-* Edit the `kind`/feature wording in `SYSTEM_PROMPT` once you know the real feature names.
+lower bound: factual support still needs the manual audit (see the report).

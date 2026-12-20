@@ -1,0 +1,57 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261220-233204-879ec1",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "n_cited_evidence_ids": 4,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 4,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "Service is ftp (rare in benign traffic)",
+      "evidence_ids": [
+        "E5.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "Conn_state is SF (common in benign traffic)",
+      "evidence_ids": [
+        "E5.2"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "model_evidence",
+      "claim": "service_ftp src_bytes dst_bytes conn_state_SF history_ShAdDaFf http_trans_depth",
+      "evidence_ids": [
+        "E3.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "security_interpretation",
+      "claim": "Bruteforce attacks in O-RAN testbed often target FTP services for password guessing",
+      "evidence_ids": [
+        "E4.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    }
+  ],
+  "valid": true
+}

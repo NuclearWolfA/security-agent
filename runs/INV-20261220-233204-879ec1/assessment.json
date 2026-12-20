@@ -1,0 +1,84 @@
+{
+  "investigation_id": "INV-20261220-233204-879ec1",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0332",
+    "decision": "attack",
+    "suspected_class": "bruteforce",
+    "severity": "low",
+    "key_findings": [
+      {
+        "claim": "Service is ftp (rare in benign traffic)",
+        "evidence_ids": [
+          "E5.1"
+        ]
+      },
+      {
+        "claim": "Conn_state is SF (common in benign traffic)",
+        "evidence_ids": [
+          "E5.2"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "bruteforce",
+      "output_scale": "probability",
+      "supporting_features": [
+        "service_ftp",
+        "src_bytes",
+        "dst_bytes",
+        "conn_state_SF",
+        "history_ShAdDaFf",
+        "http_trans_depth"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Bruteforce attacks in O-RAN testbed often target FTP services for password guessing",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Legitimate client retry due to misconfiguration",
+      "Health check probe"
+    ],
+    "limitations": [
+      "Insufficient detail on connection history to confirm if it's a genuine attack or retry"
+    ],
+    "confidence_note": "Model confidence 0.9993 but evidence suggests low severity due to common retry behavior",
+    "recommended_response": "Monitor for additional failed attempts; no immediate action needed"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 745.47,
+    "llm_calls": 6,
+    "tool_calls": 5,
+    "prompt_tokens": 12195,
+    "completion_tokens": 1049,
+    "peak_memory_mb": 361.4,
+    "energy_kwh": 0.003961487916387914,
+    "cpu_energy_kwh": 0.001958275086944,
+    "ram_energy_kwh": 0.002003212829443914,
+    "energy_duration_s": 745.43,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

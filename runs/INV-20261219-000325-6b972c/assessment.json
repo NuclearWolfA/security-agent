@@ -1,0 +1,43 @@
+{
+  "investigation_id": "INV-20261219-000325-6b972c",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0332",
+    "decision": "insufficient_evidence",
+    "suspected_class": "bruteforce",
+    "severity": "high",
+    "key_findings": [],
+    "model_evidence": {},
+    "security_interpretation": [],
+    "alternative_explanations": [],
+    "limitations": [
+      "Tools are insufficient to resolve the conflict between detector and inspection results"
+    ],
+    "confidence_note": "Tools are insufficient to resolve the conflict between detector and inspection results.",
+    "recommended_response": "Retry tools or consult additional logs for clarification."
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 426.44,
+    "llm_calls": 12,
+    "tool_calls": 10,
+    "prompt_tokens": 32894,
+    "completion_tokens": 1233,
+    "peak_memory_mb": 1251.2,
+    "energy_kwh": 0.002252832339999717,
+    "cpu_energy_kwh": 0.0010768496733329998,
+    "ram_energy_kwh": 0.0011759826666667176,
+    "energy_duration_s": 426.44,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "query": "DNS traffic in 5G O-RAN testbeds, common attack patterns",
+ "items": [
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-DATASET",
+   "source_title": "NetsLab 5G O-RAN IDD dataset",
+   "source": "NetsLab 5G O-RAN IDD dataset",
+   "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+   "score": 0.281,
+   "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including benign traffic and attacks such as ddos, probe and bruteforce, launched against services in the O-Cloud edge. Reference: Civciss et al., IEEE GLOBECOM 2025.",
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-BENIGN-ALT",
+   "source_title": "Benign explanations for anomalous-looking traffic",
+   "source": "Benign explanations for anomalous-looking traffic",
+   "url": "https://attack.mitre.org/techniques/T1498/",
+   "score": 0.0816,
+   "text": "Traffic that resembles an attack can have benign causes: a flash crowd or legitimate load spike, a misconfigured client retrying connections, health checks and monitoring probes, service restarts that reset connections, authorised vulnerability scans, or users mistyping passwords. MITRE ATT&CK notes that detection should consider context and baselines, since high volume or failed connections alone are not conclusive. An investigation should rule these out or flag them as alternatives.",
+   "evidence_id": "E5.2"
+  }
+ ]
+}

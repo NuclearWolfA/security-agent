@@ -1,0 +1,65 @@
+{
+ "items": [
+  {
+   "kind": "shap_explanation",
+   "case_id": "C0332",
+   "explained_class": "benign",
+   "predicted_score_for_class": 0.0003,
+   "output_scale": "probability",
+   "base_value": 0.26457,
+   "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+   "top_contributions": [
+    {
+     "feature": "service_ftp",
+     "value": 1.0,
+     "shap": -0.06114,
+     "direction": "opposes"
+    },
+    {
+     "feature": "http_trans_depth",
+     "value": 0.0,
+     "shap": -0.05001,
+     "direction": "opposes"
+    },
+    {
+     "feature": "history_ShAdDaFf",
+     "value": 1.0,
+     "shap": -0.03215,
+     "direction": "opposes"
+    },
+    {
+     "feature": "service_dns",
+     "value": 0.0,
+     "shap": -0.03046,
+     "direction": "opposes"
+    },
+    {
+     "feature": "service_-",
+     "value": 0.0,
+     "shap": 0.02189,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state_SF",
+     "value": 1.0,
+     "shap": 0.02047,
+     "direction": "supports"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 0.0,
+     "shap": -0.01945,
+     "direction": "opposes"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 76.0,
+     "shap": -0.01577,
+     "direction": "opposes"
+    }
+   ],
+   "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+   "evidence_id": "E7.1"
+  }
+ ]
+}

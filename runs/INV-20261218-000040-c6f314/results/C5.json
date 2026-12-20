@@ -1,0 +1,25 @@
+{
+ "query": "5G O-RAN testbed, http_trans_depth > 100, src_bytes, dst_ip_bytes",
+ "items": [
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-DATASET",
+   "source_title": "NetsLab 5G O-RAN IDD dataset",
+   "source": "NetsLab 5G O-RAN IDD dataset",
+   "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+   "score": 0.2954,
+   "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including benign traffic and attacks such as ddos, probe and bruteforce, launched against services in the O-Cloud edge. Reference: Civciss et al., IEEE GLOBECOM 2025.",
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-ZEEK-BYTES",
+   "source_title": "Zeek conn.log: byte and packet counters",
+   "source": "Zeek conn.log: byte and packet counters",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "score": 0.0814,
+   "text": "In Zeek's conn.log, orig_bytes and resp_bytes count payload bytes sent by the originator and responder; orig_pkts and resp_pkts count packets; orig_ip_bytes and resp_ip_bytes count bytes at the IP layer including headers. missed_bytes counts bytes lost in content gaps. In this dataset they appear as src_bytes, dst_bytes, src_pkts, dst_pkts, src_ip_bytes and dst_ip_bytes. A packet with no payload is about 40 IP bytes (20-byte IP plus 20-byte TCP header), so many packets with src_bytes = 0 indicate header-only traffic such as SYN or RST packets.",
+   "evidence_id": "E5.2"
+  }
+ ]
+}

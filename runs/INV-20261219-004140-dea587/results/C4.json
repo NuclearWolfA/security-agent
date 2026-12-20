@@ -1,0 +1,35 @@
+{
+ "query": "probe class in 5G O-RAN testbeds",
+ "items": [
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-DATASET",
+   "source_title": "NetsLab 5G O-RAN IDD dataset",
+   "source": "NetsLab 5G O-RAN IDD dataset",
+   "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+   "score": 0.3315,
+   "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including ben",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-SHAP-p1-2",
+   "source_title": "Lundberg and Lee, A Unified Approach to Interpreting Model Predictions (NeurIPS 2017)",
+   "source": "Lundberg and Lee, A Unified Approach to Interpreting Model Predictions (NeurIPS 2017), page 1",
+   "url": "https://arxiv.org/abs/1705.07874",
+   "score": 0.0525,
+   "text": "exPlanations). SHAP assigns each feature an importance value for a particular prediction. Its novel components include: (1) the identi\ufb01cation of a new class of additive feature importance measures, and (2) theoretical results showing there is a unique solution in this class with a set of desirable p",
+   "evidence_id": "E4.2"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-SHAP-p9-3",
+   "source_title": "Lundberg and Lee, A Unified Approach to Interpreting Model Predictions (NeurIPS 2017)",
+   "source": "Lundberg and Lee, A Unified Approach to Interpreting Model Predictions (NeurIPS 2017), page 9",
+   "url": "https://arxiv.org/abs/1705.07874",
+   "score": 0.0463,
+   "text": "explain the model\u2019s output. SHAP and LIME were both run with 50k samples (Supplementary Figure 1); to improve performance, LIME was modi\ufb01ed to use single pixel segmentation over the digit pixels. To match [7], we masked 20% of the pixels chosen to switch the predicted class from 8 to 3 according to ",
+   "evidence_id": "E4.3"
+  }
+ ]
+}

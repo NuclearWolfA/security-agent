@@ -1,0 +1,65 @@
+{
+ "items": [
+  {
+   "kind": "shap_explanation",
+   "case_id": "C0056",
+   "explained_class": "ddos",
+   "predicted_score_for_class": 0.3315,
+   "output_scale": "probability",
+   "base_value": 0.2577,
+   "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+   "top_contributions": [
+    {
+     "feature": "duration",
+     "value": 0.0,
+     "shap": 0.06776,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state_S0",
+     "value": 1.0,
+     "shap": -0.05599,
+     "direction": "opposes"
+    },
+    {
+     "feature": "history_S",
+     "value": 1.0,
+     "shap": -0.0432,
+     "direction": "opposes"
+    },
+    {
+     "feature": "conn_state_SF",
+     "value": 0.0,
+     "shap": 0.0372,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state_RSTRH",
+     "value": 0.0,
+     "shap": -0.03694,
+     "direction": "opposes"
+    },
+    {
+     "feature": "src_bytes",
+     "value": 0.0,
+     "shap": 0.03688,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 0.0,
+     "shap": 0.0285,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_pkts",
+     "value": 2.0,
+     "shap": 0.02753,
+     "direction": "supports"
+    }
+   ],
+   "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+   "evidence_id": "E7.1"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+  "investigation_id": "INV-20261218-032102-f92ed0",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0060",
+    "decision": "attack",
+    "suspected_class": "probe",
+    "severity": "low",
+    "key_findings": [
+      {
+        "claim": "Connection state REJ (1.0) and history Sr (1.0) are rare in benign traffic",
+        "evidence_ids": [
+          "E2.5",
+          "E2.6"
+        ]
+      },
+      {
+        "claim": "Detector predicts 'probe' with 99.99% confidence",
+        "evidence_ids": [
+          "E3.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "conn_state_REJ",
+        "history_Sr",
+        "dst_ip_bytes",
+        "src_bytes",
+        "src_pkts",
+        "src_ip_bytes",
+        "duration",
+        "dst_bytes"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E4.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "O-RAN probe attacks often show REJ connections and Sr history",
+        "passage_ids": [
+          "KB-DATASET",
+          "KB-ZEEK-CONNSTATE",
+          "KB-ZEEK-HISTORY"
+        ],
+        "evidence_ids": [
+          "E5.1",
+          "E5.2",
+          "E5.3"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with rare connection states (unlikely due to high deviation scores)"
+    ],
+    "limitations": [
+      "SHAP explains model behavior, not real-world cause"
+    ],
+    "confidence_note": "0.9999 (detector score, not certainty)",
+    "recommended_response": "Monitor for further probes and block REJ connections"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 875.14,
+    "llm_calls": 6,
+    "tool_calls": 5,
+    "prompt_tokens": 16823,
+    "completion_tokens": 1147,
+    "peak_memory_mb": 242.2,
+    "energy_kwh": 0.004692935343061384,
+    "cpu_energy_kwh": 0.0022850056422220005,
+    "ram_energy_kwh": 0.002407929700839384,
+    "energy_duration_s": 875.14,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

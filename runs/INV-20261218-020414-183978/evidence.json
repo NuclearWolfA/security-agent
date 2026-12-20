@@ -1,0 +1,261 @@
+{
+  "E2.1": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0112",
+      "feature": "src_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 45000.0,
+      "benign_p05": 0.0,
+      "benign_p95": 45000.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E2.1"
+    }
+  },
+  "E2.2": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0112",
+      "feature": "dst_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1417569.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1417569.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E2.2"
+    }
+  },
+  "E2.3": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0112",
+      "feature": "is_GET_mthd",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E2.3"
+    }
+  },
+  "E2.4": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0112",
+      "feature": "src_pkts",
+      "type": "numeric",
+      "observed_value": 28.0,
+      "benign_median": 410.0,
+      "benign_p05": 1.0,
+      "benign_p95": 820.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.466,
+      "evidence_id": "E2.4"
+    }
+  },
+  "E2.5": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0112",
+      "feature": "dst_pkts",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 851.0,
+      "benign_p05": 0.0,
+      "benign_p95": 2582.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.33,
+      "evidence_id": "E2.5"
+    }
+  },
+  "E2.6": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0112",
+      "feature": "duration",
+      "type": "numeric",
+      "observed_value": 37.6256,
+      "benign_median": 16.5173,
+      "benign_p05": 0.0003,
+      "benign_p95": 128.3412,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.164,
+      "evidence_id": "E2.6"
+    }
+  },
+  "E2.7": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0112",
+      "feature": "http_trans_depth",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 26.0,
+      "benign_p05": 0.0,
+      "benign_p95": 165.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.158,
+      "evidence_id": "E2.7"
+    }
+  },
+  "E2.8": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0112",
+      "feature": "http_status_error",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 0.0,
+      "benign_p05": 0.0,
+      "benign_p95": 0.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E2.8"
+    }
+  },
+  "E3.1": {
+    "call_id": "C3",
+    "tool": "run_detector",
+    "data": {
+      "kind": "detector_prediction",
+      "case_id": "C0112",
+      "model_id": "RandomForestClassifier-netslab5goran-v1",
+      "predicted_class": "ddos",
+      "class_scores": {
+        "benign": 0.0001,
+        "bruteforce": 0.0001,
+        "ddos": 0.9998,
+        "probe": 0.0
+      },
+      "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+      "n_records": 1,
+      "record_votes": {
+        "ddos": 1
+      },
+      "evidence_id": "E3.1"
+    }
+  },
+  "E4.1": {
+    "call_id": "C4",
+    "tool": "explain_prediction",
+    "data": {
+      "kind": "shap_explanation",
+      "case_id": "C0112",
+      "explained_class": "ddos",
+      "predicted_score_for_class": 0.9998,
+      "output_scale": "probability",
+      "base_value": 0.2577,
+      "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+      "top_contributions": [
+        {
+          "feature": "src_pkts",
+          "value": 28.0,
+          "shap": 0.14599,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_bytes",
+          "value": 0.0,
+          "shap": 0.10948,
+          "direction": "supports"
+        },
+        {
+          "feature": "duration",
+          "value": 37.6256,
+          "shap": 0.09393,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_ip_bytes",
+          "value": 784.0,
+          "shap": 0.09078,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_bytes",
+          "value": 0.0,
+          "shap": 0.05646,
+          "direction": "supports"
+        },
+        {
+          "feature": "conn_state_SF",
+          "value": 0.0,
+          "shap": 0.05008,
+          "direction": "supports"
+        },
+        {
+          "feature": "service_-",
+          "value": 1.0,
+          "shap": 0.04933,
+          "direction": "supports"
+        },
+        {
+          "feature": "history_D",
+          "value": 1.0,
+          "shap": 0.02665,
+          "direction": "supports"
+        }
+      ],
+      "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+      "evidence_id": "E4.1"
+    }
+  },
+  "E5.1": {
+    "call_id": "C5",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-DATASET",
+      "source_title": "NetsLab 5G O-RAN IDD dataset",
+      "source": "NetsLab 5G O-RAN IDD dataset",
+      "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+      "score": 0.3454,
+      "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including benign traffic and attacks such as ddos, probe and bruteforce, launched against services in the O-Cloud edge. Reference: Civciss et al., IEEE GLOBECOM 2025.",
+      "evidence_id": "E5.1"
+    }
+  },
+  "E5.2": {
+    "call_id": "C5",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-T1498",
+      "source_title": "MITRE ATT&CK T1498 Network Denial of Service",
+      "source": "MITRE ATT&CK T1498 Network Denial of Service",
+      "url": "https://attack.mitre.org/techniques/T1498/",
+      "score": 0.0353,
+      "text": "Network denial of service aims to degrade or block the availability of a target by exhausting the network bandwidth its services depend on. It is typically done by sending a high volume of traffic at the target, either directly (a network flood) or by reflecting and amplifying traffic through third-party servers. Many sources may be used at once (distributed denial of service, DDoS). Defenders typically see unusually high packet and byte rates towards one destination and link saturation.",
+      "evidence_id": "E5.2"
+    }
+  }
+}

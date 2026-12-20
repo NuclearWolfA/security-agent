@@ -1,0 +1,68 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261218-024705-80cc40",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "n_cited_evidence_ids": 5,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 5,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 1,
+  "auto_unsupported_claim_rate": 0.2,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "conn_state is REJ (rare in benign traffic)",
+      "evidence_ids": [
+        "E1.5"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "history is Sr (rare in benign traffic)",
+      "evidence_ids": [
+        "E1.6"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "detector predicts probe with 99.74% confidence",
+      "evidence_ids": [
+        "E2.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": [
+        99.74
+      ]
+    },
+    {
+      "section": "model_evidence",
+      "claim": "conn_state_REJ dst_ip_bytes history_Sr src_ip_bytes src_bytes src_pkts dst_bytes duration",
+      "evidence_ids": [
+        "E3.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "security_interpretation",
+      "claim": "Probe attacks in 5G O-RAN involve scanning for open services",
+      "evidence_ids": [
+        "E4.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    }
+  ],
+  "valid": true
+}

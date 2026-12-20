@@ -1,0 +1,203 @@
+{
+  "E1.1": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0384",
+      "feature": "src_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 45000.0,
+      "benign_p05": 0.0,
+      "benign_p95": 45000.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E1.1"
+    }
+  },
+  "E1.2": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0384",
+      "feature": "dst_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1417569.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1417569.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E1.2"
+    }
+  },
+  "E1.3": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0384",
+      "feature": "http_trans_depth",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 26.0,
+      "benign_p05": 0.0,
+      "benign_p95": 165.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.158,
+      "evidence_id": "E1.3"
+    }
+  },
+  "E1.4": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0384",
+      "feature": "duration",
+      "type": "numeric",
+      "observed_value": 0.0001,
+      "benign_median": 16.5173,
+      "benign_p05": 0.0003,
+      "benign_p95": 128.3412,
+      "outside_benign_p05_p95": true,
+      "position": "below benign p05",
+      "deviation_score": -0.129,
+      "evidence_id": "E1.4"
+    }
+  },
+  "E2.1": {
+    "call_id": "C2",
+    "tool": "run_detector",
+    "data": {
+      "kind": "detector_prediction",
+      "case_id": "C0384",
+      "model_id": "RandomForestClassifier-netslab5goran-v1",
+      "predicted_class": "probe",
+      "class_scores": {
+        "benign": 0.0,
+        "bruteforce": 0.0002,
+        "ddos": 0.0087,
+        "probe": 0.9911
+      },
+      "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+      "n_records": 1,
+      "record_votes": {
+        "probe": 1
+      },
+      "evidence_id": "E2.1"
+    }
+  },
+  "E3.1": {
+    "call_id": "C3",
+    "tool": "explain_prediction",
+    "data": {
+      "kind": "shap_explanation",
+      "case_id": "C0384",
+      "explained_class": "probe",
+      "predicted_score_for_class": 0.9911,
+      "output_scale": "probability",
+      "base_value": 0.21704,
+      "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+      "top_contributions": [
+        {
+          "feature": "conn_state_REJ",
+          "value": 1.0,
+          "shap": 0.12211,
+          "direction": "supports"
+        },
+        {
+          "feature": "history_Sr",
+          "value": 1.0,
+          "shap": 0.08108,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_ip_bytes",
+          "value": 80.0,
+          "shap": 0.07617,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_ip_bytes",
+          "value": 88.0,
+          "shap": 0.07288,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_bytes",
+          "value": 0.0,
+          "shap": 0.06688,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_pkts",
+          "value": 2.0,
+          "shap": 0.06224,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_bytes",
+          "value": 0.0,
+          "shap": 0.04619,
+          "direction": "supports"
+        },
+        {
+          "feature": "conn_state_SF",
+          "value": 0.0,
+          "shap": 0.04014,
+          "direction": "supports"
+        }
+      ],
+      "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+      "evidence_id": "E3.1"
+    }
+  },
+  "E4.1": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-DATASET",
+      "source_title": "NetsLab 5G O-RAN IDD dataset",
+      "source": "NetsLab 5G O-RAN IDD dataset",
+      "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+      "score": 0.3315,
+      "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including ben",
+      "evidence_id": "E4.1"
+    }
+  },
+  "E4.2": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-SHAP-p1-2",
+      "source_title": "Lundberg and Lee, A Unified Approach to Interpreting Model Predictions (NeurIPS 2017)",
+      "source": "Lundberg and Lee, A Unified Approach to Interpreting Model Predictions (NeurIPS 2017), page 1",
+      "url": "https://arxiv.org/abs/1705.07874",
+      "score": 0.0525,
+      "text": "exPlanations). SHAP assigns each feature an importance value for a particular prediction. Its novel components include: (1) the identi\ufb01cation of a new class of additive feature importance measures, and (2) theoretical results showing there is a unique solution in this class with a set of desirable p",
+      "evidence_id": "E4.2"
+    }
+  },
+  "E4.3": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-SHAP-p9-3",
+      "source_title": "Lundberg and Lee, A Unified Approach to Interpreting Model Predictions (NeurIPS 2017)",
+      "source": "Lundberg and Lee, A Unified Approach to Interpreting Model Predictions (NeurIPS 2017), page 9",
+      "url": "https://arxiv.org/abs/1705.07874",
+      "score": 0.0463,
+      "text": "explain the model\u2019s output. SHAP and LIME were both run with 50k samples (Supplementary Figure 1); to improve performance, LIME was modi\ufb01ed to use single pixel segmentation over the digit pixels. To match [7], we masked 20% of the pixels chosen to switch the predicted class from 8 to 3 according to ",
+      "evidence_id": "E4.3"
+    }
+  }
+}

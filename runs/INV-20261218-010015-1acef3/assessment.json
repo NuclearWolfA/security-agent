@@ -1,0 +1,90 @@
+{
+  "investigation_id": "INV-20261218-010015-1acef3",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0316",
+    "decision": "attack",
+    "suspected_class": "bruteforce",
+    "severity": "medium",
+    "key_findings": [
+      {
+        "claim": "Long duration (332.43s) compared to benign median (16.5s)",
+        "evidence_ids": [
+          "E1.1"
+        ]
+      },
+      {
+        "claim": "Rare history value 'ShADTadtTtFf' in benign traffic",
+        "evidence_ids": [
+          "E1.4"
+        ]
+      },
+      {
+        "claim": "Small dst_bytes (3379.0) and src_bytes (3935.0) compared to benign medians",
+        "evidence_ids": [
+          "E1.5",
+          "E1.7"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "bruteforce",
+      "output_scale": "probability",
+      "supporting_features": [
+        "dst_bytes",
+        "http_trans_depth",
+        "duration",
+        "conn_state_SF",
+        "src_bytes",
+        "is_file_transfered"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Bruteforce attacks in 5G O-RAN networks involve high-duration connections and unusual traffic patterns",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with unusually long connections"
+    ],
+    "limitations": [
+      "SHAP explains model behaviour, not real-world cause"
+    ],
+    "confidence_note": "Classifier score: 0.6576 (not certainty of the assessment)",
+    "recommended_response": "Block the connection and monitor for further activity"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 872.18,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 14644,
+    "completion_tokens": 1129,
+    "peak_memory_mb": 175.7,
+    "energy_kwh": 0.00465072171195232,
+    "cpu_energy_kwh": 0.0022835287305550006,
+    "ram_energy_kwh": 0.0023671929813973195,
+    "energy_duration_s": 872.17,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

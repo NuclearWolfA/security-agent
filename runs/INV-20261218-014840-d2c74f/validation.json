@@ -1,0 +1,62 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261218-014840-d2c74f",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "n_cited_evidence_ids": 5,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 4,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 2,
+  "auto_unsupported_claim_rate": 0.5,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "The connection state RSTO (0.011 benign share) and history SHR (0.004 benign share) are rare in benign traffic",
+      "evidence_ids": [
+        "E1.5",
+        "E1.6"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "The model attributes 99% probability to DDoS using features like src_pkts (6.0), src_bytes (0.0), and dst_ip_bytes (88.0)",
+      "evidence_ids": [
+        "E3.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": [
+        99.0
+      ]
+    },
+    {
+      "section": "model_evidence",
+      "claim": "src_pkts src_bytes conn_state_RSTO dst_ip_bytes dst_bytes conn_state_SF history_ShR",
+      "evidence_ids": [
+        "E3.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "security_interpretation",
+      "claim": "RSTO and SHR indicate connections that were established but aborted (RST) or half-open, typical of DDoS scans in 5G O-RAN",
+      "evidence_ids": [
+        "E4.2"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": [
+        5.0
+      ]
+    }
+  ],
+  "valid": true
+}

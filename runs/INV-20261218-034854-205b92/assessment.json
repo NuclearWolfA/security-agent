@@ -1,0 +1,91 @@
+{
+  "investigation_id": "INV-20261218-034854-205b92",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0185",
+    "decision": "attack",
+    "suspected_class": "probe",
+    "severity": "low",
+    "key_findings": [
+      {
+        "claim": "conn_state REJ is rare in benign traffic (deviation score 1.0)",
+        "evidence_ids": [
+          "E4.1"
+        ]
+      },
+      {
+        "claim": "src_ip_bytes is below benign p05 (60.0 vs. 81.0)",
+        "evidence_ids": [
+          "E4.3"
+        ]
+      },
+      {
+        "claim": "duration is below benign p05 (0.0001 vs. 0.0003)",
+        "evidence_ids": [
+          "E4.4"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "conn_state_REJ",
+        "duration",
+        "history_Sr"
+      ],
+      "opposing_features": [
+        "src_bytes",
+        "dst_bytes"
+      ],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probe attacks in 5G O-RAN testbeds involve short-lived connections with unusual conn_state and history values",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E5.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with rare conn_state values",
+      "Data capture anomaly"
+    ],
+    "limitations": [
+      "Probe classification confidence (53.55%) is low",
+      "Limited knowledge on specific probe attack patterns in this case"
+    ],
+    "confidence_note": "The model predicts probe with 53.55% confidence, which is below the 60% threshold for high confidence",
+    "recommended_response": "Monitor for additional probe attempts and validate with network logs"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 955.44,
+    "llm_calls": 6,
+    "tool_calls": 5,
+    "prompt_tokens": 18874,
+    "completion_tokens": 1163,
+    "peak_memory_mb": 207.9,
+    "energy_kwh": 0.005130708808062943,
+    "cpu_energy_kwh": 0.0025038445316660006,
+    "ram_energy_kwh": 0.002626864276396938,
+    "energy_duration_s": 955.44,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

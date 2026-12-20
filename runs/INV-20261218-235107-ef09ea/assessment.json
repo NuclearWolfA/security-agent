@@ -1,0 +1,97 @@
+{
+  "investigation_id": "INV-20261218-235107-ef09ea",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0090",
+    "decision": "benign",
+    "suspected_class": "benign",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "All features are within the benign range",
+        "evidence_ids": [
+          "E1.1",
+          "E1.2",
+          "E1.3",
+          "E1.4"
+        ]
+      },
+      {
+        "claim": "The case is consistent with typical 5G O-RAN testbed behavior",
+        "evidence_ids": [
+          "E4.1",
+          "E4.2",
+          "E4.3"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "benign",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_bytes",
+        "http_trans_depth",
+        "dst_bytes",
+        "is_file_transfered",
+        "dst_ip_bytes",
+        "service_http",
+        "src_ip_bytes"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1",
+        "E4.1",
+        "E4.2",
+        "E4.3"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "The case is benign as it aligns with typical 5G O-RAN testbed behavior",
+        "passage_ids": [
+          "KB-DATASET",
+          "KB-T1110.001",
+          "KB-REACT-p14-4"
+        ],
+        "evidence_ids": [
+          "E1.1",
+          "E4.1",
+          "E4.2",
+          "E4.3"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "The detector's prediction may vary based on model behavior"
+    ],
+    "limitations": [
+      "Insufficient evidence for model behavior variation"
+    ],
+    "confidence_note": "The detector's prediction is based on model behavior, not real cause.",
+    "recommended_response": "Monitor for any anomalies."
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 268.4,
+    "llm_calls": 6,
+    "tool_calls": 4,
+    "prompt_tokens": 11518,
+    "completion_tokens": 895,
+    "peak_memory_mb": 647.4,
+    "energy_kwh": 0.0014246870327783202,
+    "cpu_energy_kwh": 0.000684350324445,
+    "ram_energy_kwh": 0.00074033670833332,
+    "energy_duration_s": 268.39,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

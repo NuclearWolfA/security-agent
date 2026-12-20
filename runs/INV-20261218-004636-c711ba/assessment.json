@@ -1,0 +1,100 @@
+{
+  "investigation_id": "INV-20261218-004636-c711ba",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0332",
+    "decision": "attack",
+    "suspected_class": "bruteforce",
+    "severity": "high",
+    "key_findings": [
+      {
+        "claim": "Service is FTP (rare in benign traffic)",
+        "evidence_ids": [
+          "E1.4"
+        ]
+      },
+      {
+        "claim": "History value 'ShAdDaFf' indicates failed login attempts",
+        "evidence_ids": [
+          "E1.5"
+        ]
+      },
+      {
+        "claim": "High confidence in bruteforce prediction (0.9993)",
+        "evidence_ids": [
+          "E2.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "bruteforce",
+      "output_scale": "probability",
+      "supporting_features": [
+        "service_ftp",
+        "src_bytes",
+        "dst_bytes",
+        "conn_state_SF",
+        "service_-",
+        "history_ShAdDaFf",
+        "http_trans_depth",
+        "duration"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "FTP brute force attacks involve repeated failed login attempts targeting management services",
+        "passage_ids": [
+          "KB-T1110"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      },
+      {
+        "claim": "The NetsLab dataset confirms FTP as a common target for brute force in 5G O-RAN environments",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.2"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with unusual service configuration (unlikely given high confidence)"
+    ],
+    "limitations": [
+      "SHAP explains model behavior, not the real cause of traffic"
+    ],
+    "confidence_note": "Classifier score (0.9993) indicates high confidence but not certainty of the attack",
+    "recommended_response": "Block FTP service and implement rate limiting for login attempts"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 812.78,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 14409,
+    "completion_tokens": 1021,
+    "peak_memory_mb": 243.2,
+    "energy_kwh": 0.004329540326118778,
+    "cpu_energy_kwh": 0.002113860483889,
+    "ram_energy_kwh": 0.0022156798422297767,
+    "energy_duration_s": 812.78,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

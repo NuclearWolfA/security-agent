@@ -1,0 +1,61 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261218-052717-f9f4c1",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "n_cited_evidence_ids": 6,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 4,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 1,
+  "auto_unsupported_claim_rate": 0.25,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "All features observed within benign ranges (e.g., src_bytes=0.0, dst_bytes=0.0)",
+      "evidence_ids": [
+        "E1.1",
+        "E1.2"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "Detector predicted probe with low confidence (0.3907 < 0.6) and SHAP shows features within benign distributions",
+      "evidence_ids": [
+        "E2.1",
+        "E3.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": [
+        0.6
+      ]
+    },
+    {
+      "section": "model_evidence",
+      "claim": "src_ip_bytes src_pkts conn_state_REJ history_Sr proto_udp proto_tcp conn_state_S0 conn_state_SF",
+      "evidence_ids": [
+        "E3.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "security_interpretation",
+      "claim": "Probe flags often indicate legitimate health checks in O-RAN testbeds",
+      "evidence_ids": [
+        "E5.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    }
+  ],
+  "valid": true
+}

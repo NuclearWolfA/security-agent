@@ -1,0 +1,268 @@
+{
+  "E1.1": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "duration",
+      "type": "numeric",
+      "observed_value": 332.4347,
+      "benign_median": 16.5173,
+      "benign_p05": 0.0003,
+      "benign_p95": 128.3412,
+      "outside_benign_p05_p95": true,
+      "position": "above benign p95",
+      "deviation_score": 2.462,
+      "evidence_id": "E1.1"
+    }
+  },
+  "E1.2": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "dst_bytes",
+      "type": "numeric",
+      "observed_value": 3379.0,
+      "benign_median": 1417569.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1417569.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.998,
+      "evidence_id": "E1.2"
+    }
+  },
+  "E1.3": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "src_bytes",
+      "type": "numeric",
+      "observed_value": 3935.0,
+      "benign_median": 45000.0,
+      "benign_p05": 0.0,
+      "benign_p95": 45000.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.913,
+      "evidence_id": "E1.3"
+    }
+  },
+  "E1.4": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0316",
+      "feature": "http_trans_depth",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 26.0,
+      "benign_p05": 0.0,
+      "benign_p95": 165.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.158,
+      "evidence_id": "E1.4"
+    }
+  },
+  "E2.1": {
+    "call_id": "C2",
+    "tool": "run_detector",
+    "data": {
+      "kind": "detector_prediction",
+      "case_id": "C0316",
+      "model_id": "RandomForestClassifier-netslab5goran-v1",
+      "predicted_class": "bruteforce",
+      "class_scores": {
+        "benign": 0.1696,
+        "bruteforce": 0.6576,
+        "ddos": 0.1624,
+        "probe": 0.0104
+      },
+      "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+      "n_records": 1,
+      "record_votes": {
+        "bruteforce": 1
+      },
+      "evidence_id": "E2.1"
+    }
+  },
+  "E3.1": {
+    "call_id": "C3",
+    "tool": "explain_prediction",
+    "data": {
+      "kind": "shap_explanation",
+      "case_id": "C0316",
+      "explained_class": "bruteforce",
+      "predicted_score_for_class": 0.6576,
+      "output_scale": "probability",
+      "base_value": 0.26069,
+      "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+      "top_contributions": [
+        {
+          "feature": "dst_bytes",
+          "value": 3379.0,
+          "shap": 0.05843,
+          "direction": "supports"
+        },
+        {
+          "feature": "http_trans_depth",
+          "value": 0.0,
+          "shap": 0.0421,
+          "direction": "supports"
+        },
+        {
+          "feature": "duration",
+          "value": 332.4347,
+          "shap": 0.04132,
+          "direction": "supports"
+        },
+        {
+          "feature": "conn_state_SF",
+          "value": 1.0,
+          "shap": 0.03641,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_bytes",
+          "value": 3935.0,
+          "shap": 0.03033,
+          "direction": "supports"
+        },
+        {
+          "feature": "is_file_transfered",
+          "value": 0.0,
+          "shap": 0.02658,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_pkts",
+          "value": 56.0,
+          "shap": 0.02231,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_ip_bytes",
+          "value": 9190.0,
+          "shap": 0.02229,
+          "direction": "supports"
+        }
+      ],
+      "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+      "evidence_id": "E3.1"
+    }
+  },
+  "E4.1": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-DATASET",
+      "source_title": "NetsLab 5G O-RAN IDD dataset",
+      "source": "NetsLab 5G O-RAN IDD dataset",
+      "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+      "score": 0.3655,
+      "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including ben",
+      "evidence_id": "E4.1"
+    }
+  },
+  "E4.2": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-BENIGN-ALT",
+      "source_title": "Benign explanations for anomalous-looking traffic",
+      "source": "Benign explanations for anomalous-looking traffic",
+      "url": "https://attack.mitre.org/techniques/T1498/",
+      "score": 0.0466,
+      "text": "Traffic that resembles an attack can have benign causes: a flash crowd or legitimate load spike, a misconfigured client retrying connections, health checks and monitoring probes, service restarts that reset connections, authorised vulnerability scans, or users mistyping passwords. MITRE ATT&CK notes",
+      "evidence_id": "E4.2"
+    }
+  },
+  "E4.3": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-T1498",
+      "source_title": "MITRE ATT&CK T1498 Network Denial of Service",
+      "source": "MITRE ATT&CK T1498 Network Denial of Service",
+      "url": "https://attack.mitre.org/techniques/T1498/",
+      "score": 0.0459,
+      "text": "Network denial of service aims to degrade or block the availability of a target by exhausting the network bandwidth its services depend on. It is typically done by sending a high volume of traffic at the target, either directly (a network flood) or by reflecting and amplifying traffic through third-",
+      "evidence_id": "E4.3"
+    }
+  },
+  "E5.1": {
+    "call_id": "C5",
+    "tool": "explain_prediction",
+    "data": {
+      "kind": "shap_explanation",
+      "case_id": "C0316",
+      "explained_class": "benign",
+      "predicted_score_for_class": 0.1696,
+      "output_scale": "probability",
+      "base_value": 0.26457,
+      "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+      "top_contributions": [
+        {
+          "feature": "src_bytes",
+          "value": 3935.0,
+          "shap": 0.07368,
+          "direction": "supports"
+        },
+        {
+          "feature": "http_trans_depth",
+          "value": 0.0,
+          "shap": -0.05535,
+          "direction": "opposes"
+        },
+        {
+          "feature": "src_ip_bytes",
+          "value": 10228.0,
+          "shap": 0.0397,
+          "direction": "supports"
+        },
+        {
+          "feature": "is_file_transfered",
+          "value": 0.0,
+          "shap": -0.03465,
+          "direction": "opposes"
+        },
+        {
+          "feature": "duration",
+          "value": 332.4347,
+          "shap": -0.02884,
+          "direction": "opposes"
+        },
+        {
+          "feature": "files_total_bytes",
+          "value": 0.0,
+          "shap": -0.02812,
+          "direction": "opposes"
+        },
+        {
+          "feature": "dst_pkts",
+          "value": 56.0,
+          "shap": -0.02808,
+          "direction": "opposes"
+        },
+        {
+          "feature": "service_-",
+          "value": 0.0,
+          "shap": 0.02736,
+          "direction": "supports"
+        }
+      ],
+      "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+      "evidence_id": "E5.1"
+    }
+  }
+}

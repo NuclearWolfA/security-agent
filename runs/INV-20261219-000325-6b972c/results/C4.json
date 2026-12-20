@@ -1,0 +1,15 @@
+{
+ "query": "bruteforce",
+ "items": [
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-DATASET",
+   "source_title": "NetsLab 5G O-RAN IDD dataset",
+   "source": "NetsLab 5G O-RAN IDD dataset",
+   "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+   "score": 0.0993,
+   "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including ben",
+   "evidence_id": "E4.1"
+  }
+ ]
+}

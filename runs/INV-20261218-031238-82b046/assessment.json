@@ -1,0 +1,87 @@
+{
+  "investigation_id": "INV-20261218-031238-82b046",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0384",
+    "decision": "benign",
+    "suspected_class": "probe",
+    "severity": "low",
+    "key_findings": [
+      {
+        "claim": "Duration is 0.0001 seconds (below benign p05)",
+        "evidence_ids": [
+          "E1.4"
+        ]
+      },
+      {
+        "claim": "Low byte/packet counts: src_bytes=0, dst_bytes=0",
+        "evidence_ids": [
+          "E1.1",
+          "E1.2"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "conn_state_REJ",
+        "history_Sr",
+        "dst_ip_bytes",
+        "src_ip_bytes",
+        "src_bytes",
+        "src_pkts",
+        "dst_bytes",
+        "conn_state_SF"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probe activity is legitimate monitoring (health checks)",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Legitimate health checks or monitoring probes (per MITRE ATT&CK)",
+      "Misconfigured client retrying connections"
+    ],
+    "limitations": [
+      "No direct evidence of malicious intent (probe is benign in context)"
+    ],
+    "confidence_note": "0.9911 (high confidence in probe class, but benign in context)",
+    "recommended_response": "No action needed; monitor for sustained abnormal patterns"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 500.14,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 9090,
+    "completion_tokens": 876,
+    "peak_memory_mb": 157.6,
+    "energy_kwh": 0.002669376636110529,
+    "cpu_energy_kwh": 0.0012995601141660002,
+    "ram_energy_kwh": 0.0013698165219445302,
+    "energy_duration_s": 500.13,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

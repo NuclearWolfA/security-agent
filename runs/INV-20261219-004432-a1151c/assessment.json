@@ -1,0 +1,88 @@
+{
+  "investigation_id": "INV-20261219-004432-a1151c",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0060",
+    "decision": "insufficient_evidence",
+    "suspected_class": "probe",
+    "severity": "high",
+    "key_findings": [
+      {
+        "claim": "Anomalous 'src_bytes' value of 0.0",
+        "evidence_ids": [
+          "E1.1"
+        ]
+      },
+      {
+        "claim": "High probability of 'probe' class due to model support",
+        "evidence_ids": [
+          "E3.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "conn_state_REJ",
+        "history_Sr",
+        "dst_ip_bytes",
+        "src_bytes",
+        "src_pkts",
+        "src_ip_bytes",
+        "duration"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probe class is associated with endpoint denial of service and brute force attacks",
+        "passage_ids": [
+          "KB-T1499",
+          "KB-T1498.001",
+          "KB-T1110"
+        ],
+        "evidence_ids": [
+          "E4.1",
+          "E4.2",
+          "E4.3"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Potential false positive due to anomalous 'src_bytes' value"
+    ],
+    "limitations": [
+      "Anomalous 'src_bytes' value remains unresolved"
+    ],
+    "confidence_note": "Classifier score is not certainty of the assessment",
+    "recommended_response": "Further analysis is needed to resolve the anomaly in 'src_bytes'."
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 273.56,
+    "llm_calls": 6,
+    "tool_calls": 4,
+    "prompt_tokens": 11865,
+    "completion_tokens": 978,
+    "peak_memory_mb": 182.9,
+    "energy_kwh": 0.001434038398888665,
+    "cpu_energy_kwh": 0.0006821935847220001,
+    "ram_energy_kwh": 0.0007518448141666642,
+    "energy_duration_s": 273.54,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

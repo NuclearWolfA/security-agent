@@ -1,0 +1,84 @@
+{
+  "investigation_id": "INV-20261219-010637-073f06",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0147",
+    "decision": "insufficient_evidence",
+    "suspected_class": "probe",
+    "severity": "unknown",
+    "key_findings": [
+      {
+        "claim": "Deviant 'src_bytes' value of 0.0",
+        "evidence_ids": [
+          "E1.1"
+        ]
+      },
+      {
+        "claim": "Deviant 'duration' value of 0.0",
+        "evidence_ids": [
+          "E1.4"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_ip_bytes",
+        "conn_state_S0"
+      ],
+      "opposing_features": [
+        "src_pkts",
+        "conn_state_REJ",
+        "proto_udp",
+        "proto_tcp"
+      ],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Retrieved knowledge shows 'probe' can be benign in 5G O-RAN testbeds",
+        "passage_ids": [
+          "KB-BENIGN-ALT"
+        ],
+        "evidence_ids": [
+          "E4.2"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Possible benign cause for deviant features"
+    ],
+    "limitations": [
+      "Insufficient evidence on context of deviant features"
+    ],
+    "confidence_note": "Classifier score is 0.3907, which is above 0.6 threshold for high confidence.",
+    "recommended_response": "Monitor for potential attack patterns and verify context of deviant features."
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 260.38,
+    "llm_calls": 6,
+    "tool_calls": 4,
+    "prompt_tokens": 11710,
+    "completion_tokens": 921,
+    "peak_memory_mb": 649.1,
+    "energy_kwh": 0.0013670296194448002,
+    "cpu_energy_kwh": 0.0006505155391670001,
+    "ram_energy_kwh": 0.0007165140802777994,
+    "energy_duration_s": 260.35,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

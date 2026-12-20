@@ -1,0 +1,80 @@
+{
+  "investigation_id": "INV-20261219-005957-71d7fc",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0184",
+    "decision": "attack",
+    "suspected_class": "probe",
+    "severity": "high",
+    "key_findings": [
+      {
+        "claim": "duration: 0.0001",
+        "evidence_ids": [
+          "E1.4"
+        ]
+      },
+      {
+        "claim": "src_bytes: 0.0",
+        "evidence_ids": [
+          "E1.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_ip_bytes",
+        "conn_state_REJ",
+        "duration"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probe activity in 5G O-RAN testbeds is common but anomalous due to prolonged durations and low byte counts.",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Possible benign behavior due to testbed configuration"
+    ],
+    "limitations": [
+      "Insufficient evidence to confirm absolute attack status"
+    ],
+    "confidence_note": "Classifier score is not certainty of the assessment",
+    "recommended_response": "Monitor for further anomalies in the testbed."
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 191.94,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 8974,
+    "completion_tokens": 656,
+    "peak_memory_mb": 182.3,
+    "energy_kwh": 0.0010180217955554386,
+    "cpu_energy_kwh": 0.000493395568611,
+    "ram_energy_kwh": 0.0005246262269444391,
+    "energy_duration_s": 191.94,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

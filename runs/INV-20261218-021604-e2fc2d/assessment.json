@@ -1,0 +1,93 @@
+{
+  "investigation_id": "INV-20261218-021604-e2fc2d",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0255",
+    "decision": "attack",
+    "suspected_class": "ddos",
+    "severity": "high",
+    "key_findings": [
+      {
+        "claim": "conn_state_RSTO (1.0) and history_ShR (1.0) are rare in benign traffic (E1.5, E1.6)",
+        "evidence_ids": [
+          "E1.5",
+          "E1.6"
+        ]
+      },
+      {
+        "claim": "Detector predicts ddos with 99.63% confidence (E2.1)",
+        "evidence_ids": [
+          "E2.1"
+        ]
+      },
+      {
+        "claim": "SHAP shows supporting features for ddos (E3.1)",
+        "evidence_ids": [
+          "E3.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "ddos",
+      "output_scale": "probability",
+      "supporting_features": [
+        "conn_state_RSTO",
+        "history_ShR",
+        "dst_bytes",
+        "src_pkts",
+        "dst_pkts"
+      ],
+      "opposing_features": [
+        "src_bytes",
+        "http_trans_depth",
+        "files_total_bytes"
+      ],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "DDoS attacks in 5G O-RAN involve link saturation and high traffic volume (E4.2)",
+        "passage_ids": [
+          "KB-T1498"
+        ],
+        "evidence_ids": [
+          "E4.2"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with unusual conn_state (e.g., temporary reset)"
+    ],
+    "limitations": [
+      "SHAP does not indicate real-world cause, only model behavior"
+    ],
+    "confidence_note": "Classifier score 0.9963 indicates high confidence, but not absolute certainty",
+    "recommended_response": "Block traffic from source IP with conn_state_RSTO and history_ShR; monitor for link saturation"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 821.93,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 14284,
+    "completion_tokens": 1113,
+    "peak_memory_mb": 154.4,
+    "energy_kwh": 0.004415836087786934,
+    "cpu_energy_kwh": 0.0021515529091670005,
+    "ram_energy_kwh": 0.0022642831786199363,
+    "energy_duration_s": 821.92,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

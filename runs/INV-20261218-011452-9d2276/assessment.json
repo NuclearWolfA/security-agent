@@ -1,0 +1,93 @@
+{
+  "investigation_id": "INV-20261218-011452-9d2276",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0299",
+    "decision": "attack",
+    "suspected_class": "bruteforce",
+    "severity": "high",
+    "key_findings": [
+      {
+        "claim": "Service is 'ftp' (rare in benign traffic)",
+        "evidence_ids": [
+          "E2.4"
+        ]
+      },
+      {
+        "claim": "Detector predicts bruteforce with 99.94% confidence",
+        "evidence_ids": [
+          "E3.1"
+        ]
+      },
+      {
+        "claim": "SHAP shows service='ftp' and low byte values support bruteforce",
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "bruteforce",
+      "output_scale": "probability",
+      "supporting_features": [
+        "service_ftp",
+        "dst_bytes",
+        "src_bytes",
+        "conn_state_SF",
+        "service_-",
+        "http_trans_depth",
+        "duration",
+        "src_ip_bytes"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E4.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Bruteforce attacks in O-RAN testbeds involve repeated login attempts against services like FTP",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E5.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Misconfigured client retrying connections",
+      "Legitimate load spike"
+    ],
+    "limitations": [
+      "SHAP does not indicate real-world cause, only model behavior",
+      "No direct evidence of failed login attempts"
+    ],
+    "confidence_note": "Classifier score 0.9994 indicates high confidence but not absolute certainty",
+    "recommended_response": "Block FTP service and implement rate limiting on login attempts"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 883.84,
+    "llm_calls": 6,
+    "tool_calls": 5,
+    "prompt_tokens": 16717,
+    "completion_tokens": 1208,
+    "peak_memory_mb": 174.8,
+    "energy_kwh": 0.004728543725833498,
+    "cpu_energy_kwh": 0.002311154410555999,
+    "ram_energy_kwh": 0.0024173893152774945,
+    "energy_duration_s": 883.83,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

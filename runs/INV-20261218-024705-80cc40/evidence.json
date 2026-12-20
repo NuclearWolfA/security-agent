@@ -1,0 +1,411 @@
+{
+  "E1.1": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "src_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 45000.0,
+      "benign_p05": 0.0,
+      "benign_p95": 45000.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E1.1"
+    }
+  },
+  "E1.2": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "dst_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1417569.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1417569.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E1.2"
+    }
+  },
+  "E1.3": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "is_GET_mthd",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E1.3"
+    }
+  },
+  "E1.4": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "is_file_transfered",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E1.4"
+    }
+  },
+  "E1.5": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "conn_state",
+      "type": "categorical",
+      "observed_value": "REJ",
+      "benign_share_of_that_value": 0.0,
+      "benign_most_common": "SF",
+      "rare_in_benign": true,
+      "deviation_score": 1.0,
+      "evidence_id": "E1.5"
+    }
+  },
+  "E1.6": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "history",
+      "type": "categorical",
+      "observed_value": "Sr",
+      "benign_share_of_that_value": 0.0,
+      "benign_most_common": "ShADadtTFf",
+      "rare_in_benign": true,
+      "deviation_score": 1.0,
+      "evidence_id": "E1.6"
+    }
+  },
+  "E1.7": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "service",
+      "type": "categorical",
+      "observed_value": "-",
+      "benign_share_of_that_value": 0.123,
+      "benign_most_common": "http",
+      "rare_in_benign": false,
+      "deviation_score": 0.809,
+      "evidence_id": "E1.7"
+    }
+  },
+  "E1.8": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "files_total_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 7221.0,
+      "benign_p05": 0.0,
+      "benign_p95": 10415.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.693,
+      "evidence_id": "E1.8"
+    }
+  },
+  "E1.9": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "src_ip_bytes",
+      "type": "numeric",
+      "observed_value": 120.0,
+      "benign_median": 61484.0,
+      "benign_p05": 81.0,
+      "benign_p95": 122968.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.499,
+      "evidence_id": "E1.9"
+    }
+  },
+  "E1.10": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "src_pkts",
+      "type": "numeric",
+      "observed_value": 2.0,
+      "benign_median": 410.0,
+      "benign_p05": 1.0,
+      "benign_p95": 820.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.498,
+      "evidence_id": "E1.10"
+    }
+  },
+  "E1.11": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "dst_ip_bytes",
+      "type": "numeric",
+      "observed_value": 80.0,
+      "benign_median": 1453769.0,
+      "benign_p05": 0.0,
+      "benign_p95": 2942738.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.494,
+      "evidence_id": "E1.11"
+    }
+  },
+  "E1.12": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "http_trans_depth",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 26.0,
+      "benign_p05": 0.0,
+      "benign_p95": 165.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.158,
+      "evidence_id": "E1.12"
+    }
+  },
+  "E1.13": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "duration",
+      "type": "numeric",
+      "observed_value": 0.0001,
+      "benign_median": 16.5173,
+      "benign_p05": 0.0003,
+      "benign_p95": 128.3412,
+      "outside_benign_p05_p95": true,
+      "position": "below benign p05",
+      "deviation_score": -0.129,
+      "evidence_id": "E1.13"
+    }
+  },
+  "E1.14": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "missed_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 0.0,
+      "benign_p05": 0.0,
+      "benign_p95": 0.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.14"
+    }
+  },
+  "E1.15": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "http_status_error",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 0.0,
+      "benign_p05": 0.0,
+      "benign_p95": 0.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.15"
+    }
+  },
+  "E1.16": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0272",
+      "feature": "proto",
+      "type": "categorical",
+      "observed_value": "tcp",
+      "benign_share_of_that_value": 0.809,
+      "benign_most_common": "tcp",
+      "rare_in_benign": false,
+      "deviation_score": 0.0,
+      "evidence_id": "E1.16"
+    }
+  },
+  "E2.1": {
+    "call_id": "C2",
+    "tool": "run_detector",
+    "data": {
+      "kind": "detector_prediction",
+      "case_id": "C0272",
+      "model_id": "RandomForestClassifier-netslab5goran-v1",
+      "predicted_class": "probe",
+      "class_scores": {
+        "benign": 0.0,
+        "bruteforce": 0.0002,
+        "ddos": 0.0023,
+        "probe": 0.9974
+      },
+      "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+      "n_records": 1,
+      "record_votes": {
+        "probe": 1
+      },
+      "evidence_id": "E2.1"
+    }
+  },
+  "E3.1": {
+    "call_id": "C3",
+    "tool": "explain_prediction",
+    "data": {
+      "kind": "shap_explanation",
+      "case_id": "C0272",
+      "explained_class": "probe",
+      "predicted_score_for_class": 0.9974,
+      "output_scale": "probability",
+      "base_value": 0.21704,
+      "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+      "top_contributions": [
+        {
+          "feature": "conn_state_REJ",
+          "value": 1.0,
+          "shap": 0.12235,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_ip_bytes",
+          "value": 80.0,
+          "shap": 0.079,
+          "direction": "supports"
+        },
+        {
+          "feature": "history_Sr",
+          "value": 1.0,
+          "shap": 0.07697,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_ip_bytes",
+          "value": 120.0,
+          "shap": 0.07689,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_bytes",
+          "value": 0.0,
+          "shap": 0.06621,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_pkts",
+          "value": 2.0,
+          "shap": 0.05938,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_bytes",
+          "value": 0.0,
+          "shap": 0.04673,
+          "direction": "supports"
+        },
+        {
+          "feature": "duration",
+          "value": 0.0001,
+          "shap": 0.04175,
+          "direction": "supports"
+        }
+      ],
+      "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+      "evidence_id": "E3.1"
+    }
+  },
+  "E4.1": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-DATASET",
+      "source_title": "NetsLab 5G O-RAN IDD dataset",
+      "source": "NetsLab 5G O-RAN IDD dataset",
+      "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+      "score": 0.3231,
+      "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including benign traffic and attacks such as ddos, probe and bruteforce, launched against services in the O-Cloud edge. Reference: Civciss et al., IEEE GLOBECOM 2025.",
+      "evidence_id": "E4.1"
+    }
+  },
+  "E4.2": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-BENIGN-ALT",
+      "source_title": "Benign explanations for anomalous-looking traffic",
+      "source": "Benign explanations for anomalous-looking traffic",
+      "url": "https://attack.mitre.org/techniques/T1498/",
+      "score": 0.038,
+      "text": "Traffic that resembles an attack can have benign causes: a flash crowd or legitimate load spike, a misconfigured client retrying connections, health checks and monitoring probes, service restarts that reset connections, authorised vulnerability scans, or users mistyping passwords. MITRE ATT&CK notes that detection should consider context and baselines, since high volume or failed connections alone are not conclusive. An investigation should rule these out or flag them as alternatives.",
+      "evidence_id": "E4.2"
+    }
+  },
+  "E4.3": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-BENIGN-TCP",
+      "source_title": "Normal TCP connection lifecycle (RFC 9293)",
+      "source": "Normal TCP connection lifecycle (RFC 9293)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293",
+      "score": 0.0379,
+      "text": "A normal TCP connection opens with a three-way handshake (SYN, SYN-ACK, ACK), exchanges data acknowledged by the receiver, and closes with FIN packets from both sides. In Zeek this appears as conn_state SF with a history like ShADadFf, non-zero bytes in both directions and packet counts in both directions. Short connections with an RST can also be benign, for example when a client aborts a request, so a single reset is not evidence of an attack.",
+      "evidence_id": "E4.3"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "investigation_id": "INV-20261219-002255-88d10e",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0112",
+    "decision": "insufficient_evidence",
+    "suspected_class": "ddos",
+    "severity": "high",
+    "key_findings": [
+      {
+        "claim": "src_bytes is significantly deviant (0.0 vs. benign median 45000.0)",
+        "evidence_ids": [
+          "E1.1"
+        ]
+      },
+      {
+        "claim": "dst_bytes is significantly deviant (0.0 vs. benign median 1417569.0)",
+        "evidence_ids": [
+          "E1.2"
+        ]
+      },
+      {
+        "claim": "duration is within benign range (37.6256 vs. benign median 16.5173)",
+        "evidence_ids": [
+          "E1.3"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Deviant features may have benign causes like flash crowds or legitimate load spikes"
+    ],
+    "limitations": [
+      "Detector's confidence is high but deviant features may have benign causes"
+    ],
+    "confidence_note": "Classifier score is not certainty of the assessment",
+    "recommended_response": "Further investigation into deviant features is recommended."
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 173.06,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 9046,
+    "completion_tokens": 578,
+    "peak_memory_mb": 183.3,
+    "energy_kwh": 0.0009213523508332422,
+    "cpu_energy_kwh": 0.00044578796611099996,
+    "ram_energy_kwh": 0.0004755643847222423,
+    "energy_duration_s": 173.06,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

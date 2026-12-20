@@ -1,0 +1,65 @@
+{
+ "items": [
+  {
+   "kind": "shap_explanation",
+   "case_id": "C0316",
+   "explained_class": "bruteforce",
+   "predicted_score_for_class": 0.6576,
+   "output_scale": "probability",
+   "base_value": 0.26069,
+   "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+   "top_contributions": [
+    {
+     "feature": "dst_bytes",
+     "value": 3379.0,
+     "shap": 0.05843,
+     "direction": "supports"
+    },
+    {
+     "feature": "http_trans_depth",
+     "value": 0.0,
+     "shap": 0.0421,
+     "direction": "supports"
+    },
+    {
+     "feature": "duration",
+     "value": 332.4347,
+     "shap": 0.04132,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state_SF",
+     "value": 1.0,
+     "shap": 0.03641,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes",
+     "value": 3935.0,
+     "shap": 0.03033,
+     "direction": "supports"
+    },
+    {
+     "feature": "is_file_transfered",
+     "value": 0.0,
+     "shap": 0.02658,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_pkts",
+     "value": 56.0,
+     "shap": 0.02231,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_ip_bytes",
+     "value": 9190.0,
+     "shap": 0.02229,
+     "direction": "supports"
+    }
+   ],
+   "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+   "evidence_id": "E3.1"
+  }
+ ]
+}

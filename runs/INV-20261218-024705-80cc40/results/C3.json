@@ -1,0 +1,65 @@
+{
+ "items": [
+  {
+   "kind": "shap_explanation",
+   "case_id": "C0272",
+   "explained_class": "probe",
+   "predicted_score_for_class": 0.9974,
+   "output_scale": "probability",
+   "base_value": 0.21704,
+   "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+   "top_contributions": [
+    {
+     "feature": "conn_state_REJ",
+     "value": 1.0,
+     "shap": 0.12235,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_ip_bytes",
+     "value": 80.0,
+     "shap": 0.079,
+     "direction": "supports"
+    },
+    {
+     "feature": "history_Sr",
+     "value": 1.0,
+     "shap": 0.07697,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_ip_bytes",
+     "value": 120.0,
+     "shap": 0.07689,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes",
+     "value": 0.0,
+     "shap": 0.06621,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_pkts",
+     "value": 2.0,
+     "shap": 0.05938,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 0.0,
+     "shap": 0.04673,
+     "direction": "supports"
+    },
+    {
+     "feature": "duration",
+     "value": 0.0001,
+     "shap": 0.04175,
+     "direction": "supports"
+    }
+   ],
+   "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+   "evidence_id": "E3.1"
+  }
+ ]
+}

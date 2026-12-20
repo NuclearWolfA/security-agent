@@ -1,0 +1,102 @@
+{
+  "investigation_id": "INV-20261218-003408-f510c9",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0290",
+    "decision": "benign",
+    "suspected_class": "null",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "dst_ip_bytes: 2,942,738 bytes (within benign p05-p95)",
+        "evidence_ids": [
+          "E1.1"
+        ]
+      },
+      {
+        "claim": "src_pkts: 820 packets (within benign p05-p95)",
+        "evidence_ids": [
+          "E1.2"
+        ]
+      },
+      {
+        "claim": "All features within benign ranges with model confidence",
+        "evidence_ids": [
+          "E3.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "benign",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_bytes",
+        "http_trans_depth",
+        "dst_bytes",
+        "files_total_bytes",
+        "is_file_transfered",
+        "dst_ip_bytes",
+        "service_http",
+        "src_ip_bytes"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "High dst_ip_bytes and other features are typical in benign O-RAN testbed traffic",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      },
+      {
+        "claim": "Anomalous-looking traffic can have benign explanations like legitimate load spikes",
+        "passage_ids": [
+          "KB-BENIGN-ALT"
+        ],
+        "evidence_ids": [
+          "E4.2"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Legitimate load spike in O-RAN testbed",
+      "Health check probes from authorized services"
+    ],
+    "limitations": [
+      "No explicit attack signatures in the traffic",
+      "Model relies on historical benign patterns"
+    ],
+    "confidence_note": "Model predicts 100% benign, but real-world context may vary",
+    "recommended_response": "Monitor for sustained anomalies; no immediate action required"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 744.6,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 14224,
+    "completion_tokens": 969,
+    "peak_memory_mb": 244.5,
+    "energy_kwh": 0.00398614908332976,
+    "cpu_energy_kwh": 0.001954081082777,
+    "ram_energy_kwh": 0.0020320680005527624,
+    "energy_duration_s": 744.6,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

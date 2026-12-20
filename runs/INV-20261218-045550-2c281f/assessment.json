@@ -1,0 +1,92 @@
+{
+  "investigation_id": "INV-20261218-045550-2c281f",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0184",
+    "decision": "attack",
+    "suspected_class": "probe",
+    "severity": "low",
+    "key_findings": [
+      {
+        "claim": "conn_state is REJ (rare in benign traffic)",
+        "evidence_ids": [
+          "E1.5"
+        ]
+      },
+      {
+        "claim": "history is Sr (rare in benign traffic)",
+        "evidence_ids": [
+          "E1.6"
+        ]
+      },
+      {
+        "claim": "src_ip_bytes is below benign p05 (60.0 vs. 81.0)",
+        "evidence_ids": [
+          "E1.9"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "conn_state_REJ",
+        "history_Sr",
+        "duration",
+        "dst_ip_bytes",
+        "src_bytes",
+        "src_pkts",
+        "dst_bytes"
+      ],
+      "opposing_features": [
+        "src_ip_bytes"
+      ],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probe attacks in 5G O-RAN involve scanning for open ports",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with unusual service configuration"
+    ],
+    "limitations": [
+      "SHAP does not indicate real-world cause"
+    ],
+    "confidence_note": "60.27% model confidence, not certainty",
+    "recommended_response": "Monitor for further probe activity; implement port scanning detection"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 780.74,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 14224,
+    "completion_tokens": 1026,
+    "peak_memory_mb": 183.1,
+    "energy_kwh": 0.0041958945163886015,
+    "cpu_energy_kwh": 0.0020503977105549988,
+    "ram_energy_kwh": 0.0021454968058336006,
+    "energy_duration_s": 780.74,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

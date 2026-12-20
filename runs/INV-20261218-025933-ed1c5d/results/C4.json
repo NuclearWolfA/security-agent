@@ -1,0 +1,25 @@
+{
+ "query": "What is a probe attack in 5G O-RAN networks?",
+ "items": [
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-DATASET",
+   "source_title": "NetsLab 5G O-RAN IDD dataset",
+   "source": "NetsLab 5G O-RAN IDD dataset",
+   "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+   "score": 0.3049,
+   "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including benign traffic and attacks such as ddos, probe and bruteforce, launched against services in the O-Cloud edge. Reference: Civciss et al., IEEE GLOBECOM 2025.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-FAITH-p6-5",
+   "source_title": "Jacovi and Goldberg, Towards Faithfully Interpretable NLP Systems (ACL 2020)",
+   "source": "Jacovi and Goldberg, Towards Faithfully Interpretable NLP Systems (ACL 2020), page 6",
+   "url": "https://aclanthology.org/2020.acl-main.386/",
+   "score": 0.0376,
+   "text": "Yoav Goldberg. 2018. Understanding convolutional neural networks for text classi\ufb01cation. In Proceedings of the 2018 EMNLP Workshop BlackboxNLP: Analyzing and In- terpreting Neural Networks for NLP, pages 56\u201365. Sarthak Jain and Byron C. Wallace. 2019. Attention is not explanation. In Proceedings of the 2019 Con- ference of the North American Chapter of the Asso- ciation for Computational Linguistics: Human Lan- guage Technologies, NAACL-HLT 2019, Minneapo- lis, MN, USA, June 2-7, 2019, Volume 1 (Long and Short Papers) , pages 3543\u20133556. Association for Computational Linguistics. Harmanpreet Ka",
+   "evidence_id": "E4.2"
+  }
+ ]
+}

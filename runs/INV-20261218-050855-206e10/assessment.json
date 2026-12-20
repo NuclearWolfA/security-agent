@@ -1,0 +1,94 @@
+{
+  "investigation_id": "INV-20261218-050855-206e10",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0056",
+    "decision": "insufficient_evidence",
+    "suspected_class": "null",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "Duration is 0.0, below benign p05 (0.0003)",
+        "evidence_ids": [
+          "E2.8"
+        ]
+      },
+      {
+        "claim": "Probe class has 39.07% confidence (below 0.6)",
+        "evidence_ids": [
+          "E3.1"
+        ]
+      },
+      {
+        "claim": "SHAP supports both probe and ddos with features within benign ranges",
+        "evidence_ids": [
+          "E4.1",
+          "E7.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_ip_bytes",
+        "src_pkts"
+      ],
+      "opposing_features": [
+        "conn_state_REJ",
+        "history_Sr",
+        "proto_udp",
+        "proto_tcp",
+        "conn_state_S0"
+      ],
+      "evidence_ids": [
+        "E4.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probes in 5G O-RAN are attacks launched against services in the O-Cloud edge",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E5.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with a very short connection duration",
+      "False positive from the detector due to low traffic volume"
+    ],
+    "limitations": [
+      "Low confidence score (39.07%) from the detector",
+      "SHAP features don't show strong deviation from benign"
+    ],
+    "confidence_note": "Classifier score is not certainty of the assessment",
+    "recommended_response": "Monitor for further traffic patterns before classifying as an attack"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 1097.7,
+    "llm_calls": 8,
+    "tool_calls": 7,
+    "prompt_tokens": 21694,
+    "completion_tokens": 1548,
+    "peak_memory_mb": 179.6,
+    "energy_kwh": 0.0058625588500001964,
+    "cpu_energy_kwh": 0.002869041653056001,
+    "ram_energy_kwh": 0.0029935171969441886,
+    "energy_duration_s": 1097.7,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

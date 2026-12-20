@@ -1,0 +1,203 @@
+{
+  "E1.1": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0189",
+      "feature": "src_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 45000.0,
+      "benign_p05": 0.0,
+      "benign_p95": 45000.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E1.1"
+    }
+  },
+  "E1.2": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0189",
+      "feature": "dst_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1417569.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1417569.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E1.2"
+    }
+  },
+  "E1.3": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0189",
+      "feature": "http_trans_depth",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 26.0,
+      "benign_p05": 0.0,
+      "benign_p95": 165.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.158,
+      "evidence_id": "E1.3"
+    }
+  },
+  "E1.4": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0189",
+      "feature": "duration",
+      "type": "numeric",
+      "observed_value": 0.0026,
+      "benign_median": 16.5173,
+      "benign_p05": 0.0003,
+      "benign_p95": 128.3412,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.129,
+      "evidence_id": "E1.4"
+    }
+  },
+  "E2.1": {
+    "call_id": "C2",
+    "tool": "run_detector",
+    "data": {
+      "kind": "detector_prediction",
+      "case_id": "C0189",
+      "model_id": "RandomForestClassifier-netslab5goran-v1",
+      "predicted_class": "ddos",
+      "class_scores": {
+        "benign": 0.002,
+        "bruteforce": 0.0006,
+        "ddos": 0.99,
+        "probe": 0.0074
+      },
+      "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+      "n_records": 1,
+      "record_votes": {
+        "ddos": 1
+      },
+      "evidence_id": "E2.1"
+    }
+  },
+  "E3.1": {
+    "call_id": "C3",
+    "tool": "explain_prediction",
+    "data": {
+      "kind": "shap_explanation",
+      "case_id": "C0189",
+      "explained_class": "ddos",
+      "predicted_score_for_class": 0.99,
+      "output_scale": "probability",
+      "base_value": 0.2577,
+      "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+      "top_contributions": [
+        {
+          "feature": "src_pkts",
+          "value": 6.0,
+          "shap": 0.1077,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_bytes",
+          "value": 0.0,
+          "shap": 0.08815,
+          "direction": "supports"
+        },
+        {
+          "feature": "conn_state_RSTO",
+          "value": 1.0,
+          "shap": 0.07299,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_ip_bytes",
+          "value": 88.0,
+          "shap": 0.07004,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_bytes",
+          "value": 0.0,
+          "shap": 0.06302,
+          "direction": "supports"
+        },
+        {
+          "feature": "conn_state_SF",
+          "value": 0.0,
+          "shap": 0.0619,
+          "direction": "supports"
+        },
+        {
+          "feature": "history_ShR",
+          "value": 1.0,
+          "shap": 0.05488,
+          "direction": "supports"
+        },
+        {
+          "feature": "conn_state_REJ",
+          "value": 0.0,
+          "shap": 0.04458,
+          "direction": "supports"
+        }
+      ],
+      "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+      "evidence_id": "E3.1"
+    }
+  },
+  "E4.1": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-DATASET",
+      "source_title": "NetsLab 5G O-RAN IDD dataset",
+      "source": "NetsLab 5G O-RAN IDD dataset",
+      "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+      "score": 0.3454,
+      "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including ben",
+      "evidence_id": "E4.1"
+    }
+  },
+  "E4.2": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-BENIGN-ALT",
+      "source_title": "Benign explanations for anomalous-looking traffic",
+      "source": "Benign explanations for anomalous-looking traffic",
+      "url": "https://attack.mitre.org/techniques/T1498/",
+      "score": 0.0359,
+      "text": "Traffic that resembles an attack can have benign causes: a flash crowd or legitimate load spike, a misconfigured client retrying connections, health checks and monitoring probes, service restarts that reset connections, authorised vulnerability scans, or users mistyping passwords. MITRE ATT&CK notes",
+      "evidence_id": "E4.2"
+    }
+  },
+  "E4.3": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-REACT-p8-4",
+      "source_title": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (ICLR 2023)",
+      "source": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (ICLR 2023), page 8",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "score": 0.0284,
+      "text": "(IM), from Huang et al. (2022b), in which actions from an embodied agent are motivated by an eponymous \u201cinner monologue\u201d. However, IM\u2019s \u201cinner monologue\u201d is limited to observations of the environment state and what needs to be completed by the agent for the goal to be satis\ufb01ed. In contrast, the reas",
+      "evidence_id": "E4.3"
+    }
+  }
+}

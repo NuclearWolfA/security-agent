@@ -1,0 +1,61 @@
+{
+ "summary": {
+  "case_id": "C0185",
+  "n_records": 1,
+  "reference": "benign training rows only. numeric: deviation_score = (value - benign_median)/(p95-p05); categorical: deviation_score = 1 - benign share of this value / benign share of the most common value (0 = as common as the usual benign value, near 1 = rare or unseen in benign)"
+ },
+ "items": [
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0185",
+   "feature": "conn_state",
+   "type": "categorical",
+   "observed_value": "REJ",
+   "benign_share_of_that_value": 0.0,
+   "benign_most_common": "SF",
+   "rare_in_benign": true,
+   "deviation_score": 1.0,
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0185",
+   "feature": "history",
+   "type": "categorical",
+   "observed_value": "Sr",
+   "benign_share_of_that_value": 0.0,
+   "benign_most_common": "ShADadtTFf",
+   "rare_in_benign": true,
+   "deviation_score": 1.0,
+   "evidence_id": "E4.2"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0185",
+   "feature": "src_ip_bytes",
+   "type": "numeric",
+   "observed_value": 60.0,
+   "benign_median": 61484.0,
+   "benign_p05": 81.0,
+   "benign_p95": 122968.0,
+   "outside_benign_p05_p95": true,
+   "position": "below benign p05",
+   "deviation_score": -0.5,
+   "evidence_id": "E4.3"
+  },
+  {
+   "kind": "traffic_observation",
+   "case_id": "C0185",
+   "feature": "duration",
+   "type": "numeric",
+   "observed_value": 0.0001,
+   "benign_median": 16.5173,
+   "benign_p05": 0.0003,
+   "benign_p95": 128.3412,
+   "outside_benign_p05_p95": true,
+   "position": "below benign p05",
+   "deviation_score": -0.129,
+   "evidence_id": "E4.4"
+  }
+ ]
+}

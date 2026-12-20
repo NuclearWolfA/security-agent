@@ -1,0 +1,79 @@
+{
+  "investigation_id": "INV-20261218-235541-349118",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0223",
+    "decision": "benign",
+    "suspected_class": "benign",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "http_trans_depth is slightly deviant (165.0 vs. benign median 26.0)",
+        "evidence_ids": [
+          "E2.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "benign",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_bytes",
+        "http_trans_depth",
+        "dst_bytes",
+        "is_file_transfered",
+        "dst_ip_bytes",
+        "service_http",
+        "src_ip_bytes"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1",
+        "E4.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Traffic is within benign ranges, with only http_trans_depth showing minor deviation.",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E1.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Traffic may be legitimate load spikes or authorized vulnerability scans"
+    ],
+    "limitations": [
+      "Insufficient evidence for further analysis"
+    ],
+    "confidence_note": "Classifier score is not certainty of the assessment",
+    "recommended_response": "Monitor for potential anomalies in http_trans_depth."
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 189.63,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 10568,
+    "completion_tokens": 546,
+    "peak_memory_mb": 654.0,
+    "energy_kwh": 0.0009935222613892153,
+    "cpu_energy_kwh": 0.000476746516667,
+    "ram_energy_kwh": 0.0005167757447222156,
+    "energy_duration_s": 189.63,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

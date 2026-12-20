@@ -1,0 +1,104 @@
+{
+  "investigation_id": "INV-20261217-234507-17ff23",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0172",
+    "decision": "benign",
+    "suspected_class": "null",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "All features within benign ranges with deviation scores \u2264 0.5",
+        "evidence_ids": [
+          "E1.1",
+          "E1.2",
+          "E1.3",
+          "E1.4",
+          "E1.6",
+          "E1.7",
+          "E1.8",
+          "E1.9",
+          "E1.10",
+          "E1.11",
+          "E1.12",
+          "E1.13",
+          "E1.14",
+          "E1.15",
+          "E1.16"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "benign",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_bytes",
+        "http_trans_depth",
+        "dst_bytes",
+        "files_total_bytes",
+        "is_file_transfered",
+        "dst_ip_bytes",
+        "service_http",
+        "src_ip_bytes"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Benign traffic patterns consistent with 5G O-RAN testbed operations",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      },
+      {
+        "claim": "Common benign explanations for high traffic volume include flash crowds or client retries",
+        "passage_ids": [
+          "KB-BENIGN-ALT"
+        ],
+        "evidence_ids": [
+          "E4.2"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Flash crowd or legitimate load spike",
+      "Misconfigured client retrying connections"
+    ],
+    "limitations": [
+      "No direct evidence of malicious activity in this case",
+      "SHAP attributions don't indicate real-world cause"
+    ],
+    "confidence_note": "Detector confidence score: 1.0 (100% probability for benign)",
+    "recommended_response": "Monitor for sustained anomalies; no immediate action required"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 925.92,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 14234,
+    "completion_tokens": 1072,
+    "peak_memory_mb": 368.2,
+    "energy_kwh": 0.0049199645033187024,
+    "cpu_energy_kwh": 0.0024288363899999995,
+    "ram_energy_kwh": 0.0024911281133187003,
+    "energy_duration_s": 925.91,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

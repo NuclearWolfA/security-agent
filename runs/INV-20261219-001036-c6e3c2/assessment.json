@@ -1,0 +1,90 @@
+{
+  "investigation_id": "INV-20261219-001036-c6e3c2",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0316",
+    "decision": "insufficient_evidence",
+    "suspected_class": "bruteforce",
+    "severity": "high",
+    "key_findings": [
+      {
+        "claim": "duration=332.4347",
+        "evidence_ids": [
+          "E1.1"
+        ]
+      },
+      {
+        "claim": "src_bytes=3935.0",
+        "evidence_ids": [
+          "E1.3"
+        ]
+      },
+      {
+        "claim": "http_trans_depth=0.0",
+        "evidence_ids": [
+          "E1.4"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "bruteforce",
+      "output_scale": "probability",
+      "supporting_features": [
+        "dst_bytes",
+        "duration",
+        "conn_state_SF"
+      ],
+      "opposing_features": [
+        "http_trans_depth",
+        "is_file_transfered",
+        "duration"
+      ],
+      "evidence_ids": [
+        "E3.1",
+        "E5.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Traffic resembles brute force attack with deviant duration and src_bytes",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign cause: legitimate load spike or misconfigured client retrying connections"
+    ],
+    "limitations": [
+      "Detector's top class is 'bruteforce' with high confidence, but SHAP explanation shows conflicting features"
+    ],
+    "confidence_note": "Classifier score is not certainty of the assessment"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 224.68,
+    "llm_calls": 6,
+    "tool_calls": 5,
+    "prompt_tokens": 12202,
+    "completion_tokens": 711,
+    "peak_memory_mb": 584.0,
+    "energy_kwh": 0.001195228991388878,
+    "cpu_energy_kwh": 0.0005771219149999999,
+    "ram_energy_kwh": 0.0006181070763888783,
+    "energy_duration_s": 224.67,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

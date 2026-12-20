@@ -1,0 +1,22 @@
+{
+ "items": [
+  {
+   "kind": "detector_prediction",
+   "case_id": "C0112",
+   "model_id": "RandomForestClassifier-netslab5goran-v1",
+   "predicted_class": "ddos",
+   "class_scores": {
+    "benign": 0.0001,
+    "bruteforce": 0.0001,
+    "ddos": 0.9998,
+    "probe": 0.0
+   },
+   "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+   "n_records": 1,
+   "record_votes": {
+    "ddos": 1
+   },
+   "evidence_id": "E2.1"
+  }
+ ]
+}

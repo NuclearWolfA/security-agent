@@ -1,0 +1,35 @@
+{
+ "query": "probe in MITRE ATT&CK",
+ "items": [
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-T1499",
+   "source_title": "MITRE ATT&CK T1499 Endpoint Denial of Service",
+   "source": "MITRE ATT&CK T1499 Endpoint Denial of Service",
+   "url": "https://attack.mitre.org/techniques/T1499/",
+   "score": 0.1791,
+   "text": "Endpoint denial of service targets the resources of a host or service rather than network bandwidth. Examples are exhausting operating-system resources such as the TCP connection table, or overwhelming an application with requests. It can disrupt a service without saturating the network link, so ind",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-T1498.001",
+   "source_title": "MITRE ATT&CK T1498.001 Direct Network Flood",
+   "source": "MITRE ATT&CK T1498.001 Direct Network Flood",
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "score": 0.1695,
+   "text": "In a direct network flood, one or more systems send a large number of packets straight at the target's network. Stateless protocols such as UDP and ICMP are common but any protocol can be used, including TCP. When a botnet is used, the flood arrives from many distributed source addresses, which make",
+   "evidence_id": "E4.2"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-T1110",
+   "source_title": "MITRE ATT&CK T1110 Brute Force",
+   "source": "MITRE ATT&CK T1110 Brute Force",
+   "url": "https://attack.mitre.org/techniques/T1110/",
+   "score": 0.1677,
+   "text": "Brute force is gaining access to accounts by systematically guessing credentials when passwords are unknown. Against network services such as SSH, FTP, Telnet or web login pages it produces many repeated authentication connections from the same source to the same service and port, often with similar",
+   "evidence_id": "E4.3"
+  }
+ ]
+}

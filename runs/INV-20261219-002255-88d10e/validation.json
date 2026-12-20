@@ -1,0 +1,48 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261219-002255-88d10e",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "n_cited_evidence_ids": 3,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 3,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 0,
+  "auto_unsupported_claim_rate": 0.0,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "src_bytes is significantly deviant (0.0 vs. benign median 45000.0)",
+      "evidence_ids": [
+        "E1.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "dst_bytes is significantly deviant (0.0 vs. benign median 1417569.0)",
+      "evidence_ids": [
+        "E1.2"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "duration is within benign range (37.6256 vs. benign median 16.5173)",
+      "evidence_ids": [
+        "E1.3"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    }
+  ],
+  "valid": true
+}

@@ -1,0 +1,57 @@
+{
+  "investigation_id": "INV-20261219-011102-d0cf07",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0230",
+    "decision": "insufficient_evidence",
+    "suspected_class": "probe",
+    "severity": "medium",
+    "key_findings": [
+      {
+        "claim": "duration: 0.0 (below benign p05)",
+        "evidence_ids": [
+          "E1.4"
+        ]
+      },
+      {
+        "claim": "src_bytes: 0.0 (below benign median)",
+        "evidence_ids": [
+          "E1.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "probe prediction may be incorrect due to conflicting feature values"
+    ],
+    "limitations": [
+      "Insufficient evidence to confirm attack status",
+      "SHAP explanation may not reflect real-world causes"
+    ],
+    "confidence_note": "Classifier score is not certainty of the assessment",
+    "recommended_response": "Further investigation required"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "incomplete",
+    "latency_s": 116.74,
+    "llm_calls": 4,
+    "tool_calls": 3,
+    "prompt_tokens": 6184,
+    "completion_tokens": 383,
+    "peak_memory_mb": 640.1,
+    "energy_kwh": 0.000607275688055658,
+    "cpu_energy_kwh": 0.000295492116389,
+    "ram_energy_kwh": 0.00031178357166665796,
+    "energy_duration_s": 116.73,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

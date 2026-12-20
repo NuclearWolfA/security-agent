@@ -1,0 +1,25 @@
+{
+ "query": "DDoS attacks in 5G O-RAN testbeds, RSTO connection state, ShR history",
+ "items": [
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-DATASET",
+   "source_title": "NetsLab 5G O-RAN IDD dataset",
+   "source": "NetsLab 5G O-RAN IDD dataset",
+   "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+   "score": 0.3116,
+   "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including benign traffic and attacks such as ddos, probe and bruteforce, launched against services in the O-Cloud edge. Reference: Civciss et al., IEEE GLOBECOM 2025.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-ZEEK-CONNSTATE",
+   "source_title": "Zeek conn.log: conn_state values",
+   "source": "Zeek conn.log: conn_state values",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "score": 0.0979,
+   "text": "Zeek's conn_state summarises how a connection progressed. SF: normal establishment and termination, the usual state for healthy TCP sessions. S0: connection attempt seen, no reply. S1: established, not terminated. REJ: connection attempt rejected. RSTO / RSTR: established, then aborted by the originator / responder with RST. RSTOS0: originator sent SYN then RST, no SYN-ACK seen. RSTRH: responder sent SYN-ACK then RST, no SYN from the originator seen. SH / SHR: half-open with FIN. OTH: no SYN seen, midstream traffic. Large numbers of S0 or REJ connections are typical of scans and SYN floods.",
+   "evidence_id": "E4.2"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+  "investigation_id": "INV-20261219-005635-de16d2",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0001",
+    "decision": "benign",
+    "suspected_class": "benign",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "dst_bytes: 2335.0 (deviation_score: -0.998)",
+        "evidence_ids": [
+          "E1.1"
+        ]
+      },
+      {
+        "claim": "src_bytes: 195.0 (deviation_score: -0.996)",
+        "evidence_ids": [
+          "E1.2"
+        ]
+      },
+      {
+        "claim": "http_trans_depth: 0.0 (deviation_score: -0.158)",
+        "evidence_ids": [
+          "E1.3"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "benign",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_bytes",
+        "dst_bytes",
+        "http_trans_depth"
+      ],
+      "opposing_features": [
+        "service_-"
+      ],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "The case is classified as benign based on the detector's prediction and the dataset's structure.",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Potential anomalies in dst_bytes and src_bytes may require further investigation"
+    ],
+    "limitations": [
+      "Extreme deviation scores for dst_bytes and src_bytes may indicate potential threats but are not definitive"
+    ],
+    "confidence_note": "The detector's prediction is majority vote, but the extreme deviation scores raise concerns about possible anomalies.",
+    "recommended_response": "Monitor the traffic for any further deviations or anomalies."
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 198.42,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 8963,
+    "completion_tokens": 693,
+    "peak_memory_mb": 184.1,
+    "energy_kwh": 0.001049120681388673,
+    "cpu_energy_kwh": 0.000501312114722,
+    "ram_energy_kwh": 0.0005478085666666729,
+    "energy_duration_s": 198.41,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

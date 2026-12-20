@@ -1,0 +1,79 @@
+{
+  "investigation_id": "INV-20261218-012939-09d21c",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0390",
+    "decision": "attack",
+    "suspected_class": "bruteforce",
+    "severity": "low",
+    "key_findings": [
+      {
+        "claim": "Short connection duration (0.1377 seconds) and low data volumes (src_bytes=80, dst_bytes=64) observed in this case",
+        "evidence_ids": [
+          "E1.13",
+          "E1.4",
+          "E1.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "bruteforce",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_bytes",
+        "conn_state_SF",
+        "dst_bytes",
+        "duration",
+        "service_-",
+        "http_trans_depth"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "This pattern matches password guessing attacks against login services (e.g., HTTP form submissions)",
+        "passage_ids": [
+          "KB-T1110.001"
+        ],
+        "evidence_ids": [
+          "E4.2"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with short DNS queries (common in O-RAN testbeds)"
+    ],
+    "limitations": [
+      "Model may misclassify short connections as bruteforce without additional context"
+    ],
+    "confidence_note": "Model confidence score (0.7943) indicates high likelihood but not certainty",
+    "recommended_response": "Monitor for repeated failed login attempts on HTTP services"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 1136.45,
+    "llm_calls": 6,
+    "tool_calls": 5,
+    "prompt_tokens": 19381,
+    "completion_tokens": 1421,
+    "peak_memory_mb": 177.3,
+    "energy_kwh": 0.006112292205287419,
+    "cpu_energy_kwh": 0.002981150858888,
+    "ram_energy_kwh": 0.0031311413463994122,
+    "energy_duration_s": 1136.44,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

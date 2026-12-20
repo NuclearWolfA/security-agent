@@ -1,0 +1,25 @@
+{
+ "query": "bruteforce in 5G O-RAN testbed",
+ "items": [
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-DATASET",
+   "source_title": "NetsLab 5G O-RAN IDD dataset",
+   "source": "NetsLab 5G O-RAN IDD dataset",
+   "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+   "score": 0.3692,
+   "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including ben",
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-REACT-p8-4",
+   "source_title": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (ICLR 2023)",
+   "source": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (ICLR 2023), page 8",
+   "url": "https://arxiv.org/abs/2210.03629",
+   "score": 0.0299,
+   "text": "(IM), from Huang et al. (2022b), in which actions from an embodied agent are motivated by an eponymous \u201cinner monologue\u201d. However, IM\u2019s \u201cinner monologue\u201d is limited to observations of the environment state and what needs to be completed by the agent for the goal to be satis\ufb01ed. In contrast, the reas",
+   "evidence_id": "E5.2"
+  }
+ ]
+}

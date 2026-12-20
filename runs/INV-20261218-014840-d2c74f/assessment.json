@@ -1,0 +1,85 @@
+{
+  "investigation_id": "INV-20261218-014840-d2c74f",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0189",
+    "decision": "attack",
+    "suspected_class": "ddos",
+    "severity": "high",
+    "key_findings": [
+      {
+        "claim": "The connection state RSTO (0.011 benign share) and history SHR (0.004 benign share) are rare in benign traffic",
+        "evidence_ids": [
+          "E1.5",
+          "E1.6"
+        ]
+      },
+      {
+        "claim": "The model attributes 99% probability to DDoS using features like src_pkts (6.0), src_bytes (0.0), and dst_ip_bytes (88.0)",
+        "evidence_ids": [
+          "E3.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "ddos",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_pkts",
+        "src_bytes",
+        "conn_state_RSTO",
+        "dst_ip_bytes",
+        "dst_bytes",
+        "conn_state_SF",
+        "history_ShR"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "RSTO and SHR indicate connections that were established but aborted (RST) or half-open, typical of DDoS scans in 5G O-RAN",
+        "passage_ids": [
+          "KB-ZEEK-CONNSTATE"
+        ],
+        "evidence_ids": [
+          "E4.2"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic with rare connection states (unlikely, as benign share is very low)"
+    ],
+    "limitations": [
+      "SHAP shows model behavior, not real-world cause; actual attack type may differ"
+    ],
+    "confidence_note": "Model score 0.99 (high confidence, but not absolute certainty)",
+    "recommended_response": "Block traffic from source IP with RSTO state to mitigate DDoS"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 929.6,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 14372,
+    "completion_tokens": 1256,
+    "peak_memory_mb": 178.3,
+    "energy_kwh": 0.0049848968441568,
+    "cpu_energy_kwh": 0.002428982976389001,
+    "ram_energy_kwh": 0.0025559138677677964,
+    "energy_duration_s": 929.6,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

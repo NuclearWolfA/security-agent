@@ -1,0 +1,81 @@
+{
+  "investigation_id": "INV-20261218-001732-360675",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0223",
+    "decision": "benign",
+    "suspected_class": "null",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "http_trans_depth of 165.0 observed in traffic, deviation_score of 0.842",
+        "evidence_ids": [
+          "E2.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "benign",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_bytes",
+        "http_trans_depth",
+        "dst_bytes",
+        "files_total_bytes",
+        "is_file_transfered",
+        "dst_ip_bytes",
+        "service_http",
+        "src_ip_bytes"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E4.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "High http_trans_depth values can be benign due to flash crowds or legitimate load spikes",
+        "passage_ids": [
+          "KB-BENIGN-ALT"
+        ],
+        "evidence_ids": [
+          "E5.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Legitimate load spike in O-RAN testbed",
+      "Misconfigured client retrying connections"
+    ],
+    "limitations": [
+      "Deviation score of 0.842 may not be fully explained by current model",
+      "No direct evidence of attack in knowledge passages"
+    ],
+    "confidence_note": "Classifier score of 1.0 for benign indicates high confidence but deviation score suggests possible anomaly",
+    "recommended_response": "Monitor for sustained high traffic patterns; no immediate action needed"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 991.44,
+    "llm_calls": 6,
+    "tool_calls": 5,
+    "prompt_tokens": 17149,
+    "completion_tokens": 1322,
+    "peak_memory_mb": 355.8,
+    "energy_kwh": 0.005295264435556007,
+    "cpu_energy_kwh": 0.0025675192461120013,
+    "ram_energy_kwh": 0.0027277451894440054,
+    "energy_duration_s": 991.44,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

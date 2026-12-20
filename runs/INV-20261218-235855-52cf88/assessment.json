@@ -1,0 +1,83 @@
+{
+  "investigation_id": "INV-20261218-235855-52cf88",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0290",
+    "decision": "insufficient_evidence",
+    "suspected_class": "benign",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "Traffic anomalies may be benign, such as legitimate load spikes or HTTP depth deviations",
+        "evidence_ids": [
+          "E4.1",
+          "E4.2"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "benign",
+      "output_scale": "probability",
+      "supporting_features": [
+        "http_trans_depth",
+        "src_bytes",
+        "dst_bytes",
+        "files_total_bytes",
+        "is_file_transfered",
+        "dst_ip_bytes",
+        "service_http",
+        "src_ip_bytes"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Anomalies in traffic patterns may be benign, such as legitimate load spikes or HTTP depth deviations",
+        "passage_ids": [
+          "KB-DATASET",
+          "KB-BENIGN-ALT"
+        ],
+        "evidence_ids": [
+          "E4.1",
+          "E4.2"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Traffic anomalies may be benign due to legitimate load spikes or HTTP depth deviations"
+    ],
+    "limitations": [
+      "Insufficient evidence to determine if the case is malicious or benign",
+      "Anomalies may be benign but not necessarily malicious"
+    ],
+    "confidence_note": "Classifier score is not certainty of the assessment",
+    "recommended_response": "Monitor traffic patterns for potential anomalies and consider further analysis."
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 266.06,
+    "llm_calls": 6,
+    "tool_calls": 4,
+    "prompt_tokens": 11913,
+    "completion_tokens": 956,
+    "peak_memory_mb": 2044.1,
+    "energy_kwh": 0.0014177325280562017,
+    "cpu_energy_kwh": 0.000686869200834,
+    "ram_energy_kwh": 0.0007308633272222021,
+    "energy_duration_s": 266.05,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

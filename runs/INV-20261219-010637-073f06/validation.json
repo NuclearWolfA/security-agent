@@ -1,0 +1,59 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261219-010637-073f06",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "n_cited_evidence_ids": 4,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 4,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 1,
+  "auto_unsupported_claim_rate": 0.25,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "Deviant 'src_bytes' value of 0.0",
+      "evidence_ids": [
+        "E1.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "Deviant 'duration' value of 0.0",
+      "evidence_ids": [
+        "E1.4"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "model_evidence",
+      "claim": "src_ip_bytes conn_state_S0 src_pkts conn_state_REJ proto_udp proto_tcp",
+      "evidence_ids": [
+        "E3.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "security_interpretation",
+      "claim": "Retrieved knowledge shows 'probe' can be benign in 5G O-RAN testbeds",
+      "evidence_ids": [
+        "E4.2"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": [
+        5.0
+      ]
+    }
+  ],
+  "valid": true
+}

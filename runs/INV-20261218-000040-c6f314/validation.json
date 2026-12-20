@@ -1,0 +1,62 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261218-000040-c6f314",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "n_cited_evidence_ids": 5,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 4,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 2,
+  "auto_unsupported_claim_rate": 0.5,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "http_trans_depth is 138.0, within benign p05-p95 (0.0-165.0)",
+      "evidence_ids": [
+        "E2.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": [
+        -165.0
+      ]
+    },
+    {
+      "section": "key_findings",
+      "claim": "src_bytes and dst_bytes are within benign median values (45000.0)",
+      "evidence_ids": [
+        "E2.8",
+        "E2.9"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "model_evidence",
+      "claim": "http_trans_depth src_bytes dst_bytes files_total_bytes is_file_transfered dst_ip_bytes service_http",
+      "evidence_ids": [
+        "E4.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "security_interpretation",
+      "claim": "High http_trans_depth (138) is typical for large file transfers in 5G O-RAN testbeds",
+      "evidence_ids": [
+        "E5.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": [
+        138.0
+      ]
+    }
+  ],
+  "valid": true
+}

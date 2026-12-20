@@ -1,0 +1,84 @@
+{
+  "investigation_id": "INV-20261219-003420-496467",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0272",
+    "decision": "insufficient_evidence",
+    "suspected_class": "probe",
+    "severity": "unknown",
+    "key_findings": [
+      {
+        "claim": "probe in MITRE ATT&CK relates to endpoint denial of service",
+        "evidence_ids": [
+          "E4.1"
+        ]
+      },
+      {
+        "claim": "probe may indicate brute force or denial of service",
+        "evidence_ids": [
+          "E4.2",
+          "E4.3"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "conn_state_REJ",
+        "src_bytes",
+        "duration"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "MITRE ATT&CK classification supports 'probe' as an attack",
+        "passage_ids": [
+          "KB-T1499",
+          "KB-T1498.001",
+          "KB-T1110"
+        ],
+        "evidence_ids": [
+          "E4.1",
+          "E4.2",
+          "E4.3"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Possible benign traffic with anomalous durations"
+    ],
+    "limitations": [
+      "Insufficient evidence for definitive classification"
+    ],
+    "confidence_note": "Classifier score is high but not certain."
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 258.71,
+    "llm_calls": 6,
+    "tool_calls": 4,
+    "prompt_tokens": 11834,
+    "completion_tokens": 933,
+    "peak_memory_mb": 182.1,
+    "energy_kwh": 0.0013683687466664561,
+    "cpu_energy_kwh": 0.0006515956797220002,
+    "ram_energy_kwh": 0.0007167730669444559,
+    "energy_duration_s": 258.7,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26300-SP0"
+  }
+}

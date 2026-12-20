@@ -1,0 +1,62 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261218-032102-f92ed0",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "n_cited_evidence_ids": 7,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 4,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 1,
+  "auto_unsupported_claim_rate": 0.25,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "Connection state REJ (1.0) and history Sr (1.0) are rare in benign traffic",
+      "evidence_ids": [
+        "E2.5",
+        "E2.6"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "Detector predicts 'probe' with 99.99% confidence",
+      "evidence_ids": [
+        "E3.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": [
+        99.99
+      ]
+    },
+    {
+      "section": "model_evidence",
+      "claim": "conn_state_REJ history_Sr dst_ip_bytes src_bytes src_pkts src_ip_bytes duration dst_bytes",
+      "evidence_ids": [
+        "E4.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "security_interpretation",
+      "claim": "O-RAN probe attacks often show REJ connections and Sr history",
+      "evidence_ids": [
+        "E5.1",
+        "E5.2",
+        "E5.3"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    }
+  ],
+  "valid": true
+}

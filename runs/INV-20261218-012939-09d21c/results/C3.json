@@ -1,0 +1,65 @@
+{
+ "items": [
+  {
+   "kind": "shap_explanation",
+   "case_id": "C0390",
+   "explained_class": "bruteforce",
+   "predicted_score_for_class": 0.7943,
+   "output_scale": "probability",
+   "base_value": 0.26069,
+   "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+   "top_contributions": [
+    {
+     "feature": "src_bytes",
+     "value": 80.0,
+     "shap": 0.07417,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state_SF",
+     "value": 1.0,
+     "shap": 0.0643,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 64.0,
+     "shap": 0.05093,
+     "direction": "supports"
+    },
+    {
+     "feature": "duration",
+     "value": 0.1377,
+     "shap": 0.04519,
+     "direction": "supports"
+    },
+    {
+     "feature": "service_-",
+     "value": 1.0,
+     "shap": 0.04411,
+     "direction": "supports"
+    },
+    {
+     "feature": "http_trans_depth",
+     "value": 0.0,
+     "shap": 0.03191,
+     "direction": "supports"
+    },
+    {
+     "feature": "service_dns",
+     "value": 0.0,
+     "shap": 0.03104,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state_REJ",
+     "value": 0.0,
+     "shap": 0.01827,
+     "direction": "supports"
+    }
+   ],
+   "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+   "evidence_id": "E3.1"
+  }
+ ]
+}

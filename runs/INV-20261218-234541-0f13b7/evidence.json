@@ -1,0 +1,203 @@
+{
+  "E1.1": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0172",
+      "feature": "http_trans_depth",
+      "type": "numeric",
+      "observed_value": 61.0,
+      "benign_median": 26.0,
+      "benign_p05": 0.0,
+      "benign_p95": 165.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.212,
+      "evidence_id": "E1.1"
+    }
+  },
+  "E1.2": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0172",
+      "feature": "duration",
+      "type": "numeric",
+      "observed_value": 16.5173,
+      "benign_median": 16.5173,
+      "benign_p05": 0.0003,
+      "benign_p95": 128.3412,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.2"
+    }
+  },
+  "E1.3": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0172",
+      "feature": "src_bytes",
+      "type": "numeric",
+      "observed_value": 45000.0,
+      "benign_median": 45000.0,
+      "benign_p05": 0.0,
+      "benign_p95": 45000.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.3"
+    }
+  },
+  "E1.4": {
+    "call_id": "C1",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0172",
+      "feature": "dst_bytes",
+      "type": "numeric",
+      "observed_value": 1417569.0,
+      "benign_median": 1417569.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1417569.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E1.4"
+    }
+  },
+  "E2.1": {
+    "call_id": "C2",
+    "tool": "run_detector",
+    "data": {
+      "kind": "detector_prediction",
+      "case_id": "C0172",
+      "model_id": "RandomForestClassifier-netslab5goran-v1",
+      "predicted_class": "benign",
+      "class_scores": {
+        "benign": 1.0,
+        "bruteforce": 0.0,
+        "ddos": 0.0,
+        "probe": 0.0
+      },
+      "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+      "n_records": 1,
+      "record_votes": {
+        "benign": 1
+      },
+      "evidence_id": "E2.1"
+    }
+  },
+  "E3.1": {
+    "call_id": "C3",
+    "tool": "explain_prediction",
+    "data": {
+      "kind": "shap_explanation",
+      "case_id": "C0172",
+      "explained_class": "benign",
+      "predicted_score_for_class": 1.0,
+      "output_scale": "probability",
+      "base_value": 0.26457,
+      "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+      "top_contributions": [
+        {
+          "feature": "src_bytes",
+          "value": 45000.0,
+          "shap": 0.09719,
+          "direction": "supports"
+        },
+        {
+          "feature": "http_trans_depth",
+          "value": 61.0,
+          "shap": 0.07853,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_bytes",
+          "value": 1417569.0,
+          "shap": 0.07326,
+          "direction": "supports"
+        },
+        {
+          "feature": "files_total_bytes",
+          "value": 7233.0,
+          "shap": 0.06049,
+          "direction": "supports"
+        },
+        {
+          "feature": "is_file_transfered",
+          "value": 1.0,
+          "shap": 0.05461,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_ip_bytes",
+          "value": 2907538.0,
+          "shap": 0.04976,
+          "direction": "supports"
+        },
+        {
+          "feature": "service_http",
+          "value": 1.0,
+          "shap": 0.04442,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_ip_bytes",
+          "value": 122968.0,
+          "shap": 0.04227,
+          "direction": "supports"
+        }
+      ],
+      "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+      "evidence_id": "E3.1"
+    }
+  },
+  "E4.1": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-DATASET",
+      "source_title": "NetsLab 5G O-RAN IDD dataset",
+      "source": "NetsLab 5G O-RAN IDD dataset",
+      "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+      "score": 0.3633,
+      "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including ben",
+      "evidence_id": "E4.1"
+    }
+  },
+  "E4.2": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-BENIGN-ALT",
+      "source_title": "Benign explanations for anomalous-looking traffic",
+      "source": "Benign explanations for anomalous-looking traffic",
+      "url": "https://attack.mitre.org/techniques/T1498/",
+      "score": 0.0834,
+      "text": "Traffic that resembles an attack can have benign causes: a flash crowd or legitimate load spike, a misconfigured client retrying connections, health checks and monitoring probes, service restarts that reset connections, authorised vulnerability scans, or users mistyping passwords. MITRE ATT&CK notes",
+      "evidence_id": "E4.2"
+    }
+  },
+  "E4.3": {
+    "call_id": "C4",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-BENIGN-HTTP",
+      "source_title": "Normal HTTP request-response traffic (RFC 9110)",
+      "source": "Normal HTTP request-response traffic (RFC 9110)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110",
+      "score": 0.0604,
+      "text": "Benign web traffic consists of a client request (for example GET) and a server response carrying a status code and usually a body. On the network this is a completed TCP session to port 80 or 443 with a small request from the client and a larger response from the server, so dst_bytes typically excee",
+      "evidence_id": "E4.3"
+    }
+  }
+}

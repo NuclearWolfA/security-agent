@@ -1,0 +1,85 @@
+{
+  "investigation_id": "INV-20261218-000040-c6f314",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0090",
+    "decision": "benign",
+    "suspected_class": "null",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "http_trans_depth is 138.0, within benign p05-p95 (0.0-165.0)",
+        "evidence_ids": [
+          "E2.1"
+        ]
+      },
+      {
+        "claim": "src_bytes and dst_bytes are within benign median values (45000.0)",
+        "evidence_ids": [
+          "E2.8",
+          "E2.9"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "benign",
+      "output_scale": "probability",
+      "supporting_features": [
+        "http_trans_depth",
+        "src_bytes",
+        "dst_bytes",
+        "files_total_bytes",
+        "is_file_transfered",
+        "dst_ip_bytes",
+        "service_http"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E4.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "High http_trans_depth (138) is typical for large file transfers in 5G O-RAN testbeds",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E5.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Legitimate HTTP session with large data transfer (e.g., file download)"
+    ],
+    "limitations": [
+      "No attack patterns match the case in knowledge base"
+    ],
+    "confidence_note": "Model predicts 100% benign, but deviations in features are within benign ranges",
+    "recommended_response": "Monitor for sustained high traffic patterns; no immediate action needed"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 1007.94,
+    "llm_calls": 6,
+    "tool_calls": 5,
+    "prompt_tokens": 17052,
+    "completion_tokens": 1349,
+    "peak_memory_mb": 357.8,
+    "energy_kwh": 0.005379872866948485,
+    "cpu_energy_kwh": 0.0026113580652780003,
+    "ram_energy_kwh": 0.0027685148016704875,
+    "energy_duration_s": 1007.94,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

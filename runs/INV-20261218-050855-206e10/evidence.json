@@ -1,0 +1,366 @@
+{
+  "E2.1": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0056",
+      "feature": "src_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 45000.0,
+      "benign_p05": 0.0,
+      "benign_p95": 45000.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E2.1"
+    }
+  },
+  "E2.2": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0056",
+      "feature": "dst_bytes",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1417569.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1417569.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E2.2"
+    }
+  },
+  "E2.3": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0056",
+      "feature": "is_GET_mthd",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E2.3"
+    }
+  },
+  "E2.4": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0056",
+      "feature": "is_file_transfered",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 1.0,
+      "benign_p05": 0.0,
+      "benign_p95": 1.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -1.0,
+      "evidence_id": "E2.4"
+    }
+  },
+  "E2.5": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0056",
+      "feature": "src_pkts",
+      "type": "numeric",
+      "observed_value": 2.0,
+      "benign_median": 410.0,
+      "benign_p05": 1.0,
+      "benign_p95": 820.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.498,
+      "evidence_id": "E2.5"
+    }
+  },
+  "E2.6": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0056",
+      "feature": "dst_pkts",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 851.0,
+      "benign_p05": 0.0,
+      "benign_p95": 2582.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.33,
+      "evidence_id": "E2.6"
+    }
+  },
+  "E2.7": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0056",
+      "feature": "http_trans_depth",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 26.0,
+      "benign_p05": 0.0,
+      "benign_p95": 165.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": -0.158,
+      "evidence_id": "E2.7"
+    }
+  },
+  "E2.8": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0056",
+      "feature": "duration",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 16.5173,
+      "benign_p05": 0.0003,
+      "benign_p95": 128.3412,
+      "outside_benign_p05_p95": true,
+      "position": "below benign p05",
+      "deviation_score": -0.129,
+      "evidence_id": "E2.8"
+    }
+  },
+  "E2.9": {
+    "call_id": "C2",
+    "tool": "inspect_traffic",
+    "data": {
+      "kind": "traffic_observation",
+      "case_id": "C0056",
+      "feature": "http_status_error",
+      "type": "numeric",
+      "observed_value": 0.0,
+      "benign_median": 0.0,
+      "benign_p05": 0.0,
+      "benign_p95": 0.0,
+      "outside_benign_p05_p95": false,
+      "position": "within benign p05-p95",
+      "deviation_score": 0.0,
+      "evidence_id": "E2.9"
+    }
+  },
+  "E3.1": {
+    "call_id": "C3",
+    "tool": "run_detector",
+    "data": {
+      "kind": "detector_prediction",
+      "case_id": "C0056",
+      "model_id": "RandomForestClassifier-netslab5goran-v1",
+      "predicted_class": "probe",
+      "class_scores": {
+        "benign": 0.2655,
+        "bruteforce": 0.0123,
+        "ddos": 0.3315,
+        "probe": 0.3907
+      },
+      "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+      "n_records": 1,
+      "record_votes": {
+        "probe": 1
+      },
+      "evidence_id": "E3.1"
+    }
+  },
+  "E4.1": {
+    "call_id": "C4",
+    "tool": "explain_prediction",
+    "data": {
+      "kind": "shap_explanation",
+      "case_id": "C0056",
+      "explained_class": "probe",
+      "predicted_score_for_class": 0.3907,
+      "output_scale": "probability",
+      "base_value": 0.21704,
+      "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+      "top_contributions": [
+        {
+          "feature": "src_ip_bytes",
+          "value": 88.0,
+          "shap": 0.10927,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_pkts",
+          "value": 2.0,
+          "shap": 0.05754,
+          "direction": "supports"
+        },
+        {
+          "feature": "conn_state_REJ",
+          "value": 0.0,
+          "shap": -0.04756,
+          "direction": "opposes"
+        },
+        {
+          "feature": "history_Sr",
+          "value": 0.0,
+          "shap": -0.03247,
+          "direction": "opposes"
+        },
+        {
+          "feature": "proto_udp",
+          "value": 0.0,
+          "shap": -0.02778,
+          "direction": "opposes"
+        },
+        {
+          "feature": "proto_tcp",
+          "value": 1.0,
+          "shap": -0.0253,
+          "direction": "opposes"
+        },
+        {
+          "feature": "conn_state_S0",
+          "value": 1.0,
+          "shap": 0.02472,
+          "direction": "supports"
+        },
+        {
+          "feature": "conn_state_SF",
+          "value": 0.0,
+          "shap": 0.02466,
+          "direction": "supports"
+        }
+      ],
+      "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+      "evidence_id": "E4.1"
+    }
+  },
+  "E5.1": {
+    "call_id": "C5",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-DATASET",
+      "source_title": "NetsLab 5G O-RAN IDD dataset",
+      "source": "NetsLab 5G O-RAN IDD dataset",
+      "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+      "score": 0.3023,
+      "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including benign traffic and attacks such as ddos, probe and bruteforce, launched against services in the O-Cloud edge. Reference: Civciss et al., IEEE GLOBECOM 2025.",
+      "evidence_id": "E5.1"
+    }
+  },
+  "E5.2": {
+    "call_id": "C5",
+    "tool": "retrieve_knowledge",
+    "data": {
+      "kind": "knowledge_passage",
+      "passage_id": "KB-REACT-p8-4",
+      "source_title": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (ICLR 2023)",
+      "source": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (ICLR 2023), page 8",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "score": 0.0315,
+      "text": "(IM), from Huang et al. (2022b), in which actions from an embodied agent are motivated by an eponymous \u201cinner monologue\u201d. However, IM\u2019s \u201cinner monologue\u201d is limited to observations of the environment state and what needs to be completed by the agent for the goal to be satis\ufb01ed. In contrast, the reasoning traces in ReAct for decision making is \ufb02exible and sparse, allowing diverse reasoning types (see Section 2) to be induced for different tasks. To demonstrate the differences between ReAct and IM, and to highlight the importance of internal reasoning vs. simple reactions to external feedback, w",
+      "evidence_id": "E5.2"
+    }
+  },
+  "E6.1": {
+    "call_id": "C6",
+    "tool": "run_detector",
+    "data": {
+      "kind": "detector_prediction",
+      "case_id": "C0056",
+      "model_id": "RandomForestClassifier-netslab5goran-v1",
+      "predicted_class": "probe",
+      "class_scores": {
+        "benign": 0.2655,
+        "bruteforce": 0.0123,
+        "ddos": 0.3315,
+        "probe": 0.3907
+      },
+      "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+      "n_records": 1,
+      "record_votes": {
+        "probe": 1
+      },
+      "evidence_id": "E6.1"
+    }
+  },
+  "E7.1": {
+    "call_id": "C7",
+    "tool": "explain_prediction",
+    "data": {
+      "kind": "shap_explanation",
+      "case_id": "C0056",
+      "explained_class": "ddos",
+      "predicted_score_for_class": 0.3315,
+      "output_scale": "probability",
+      "base_value": 0.2577,
+      "method": "shap.TreeExplainer (interventional=False, tree_path_dependent)",
+      "top_contributions": [
+        {
+          "feature": "duration",
+          "value": 0.0,
+          "shap": 0.06776,
+          "direction": "supports"
+        },
+        {
+          "feature": "conn_state_S0",
+          "value": 1.0,
+          "shap": -0.05599,
+          "direction": "opposes"
+        },
+        {
+          "feature": "history_S",
+          "value": 1.0,
+          "shap": -0.0432,
+          "direction": "opposes"
+        },
+        {
+          "feature": "conn_state_SF",
+          "value": 0.0,
+          "shap": 0.0372,
+          "direction": "supports"
+        },
+        {
+          "feature": "conn_state_RSTRH",
+          "value": 0.0,
+          "shap": -0.03694,
+          "direction": "opposes"
+        },
+        {
+          "feature": "src_bytes",
+          "value": 0.0,
+          "shap": 0.03688,
+          "direction": "supports"
+        },
+        {
+          "feature": "dst_bytes",
+          "value": 0.0,
+          "shap": 0.0285,
+          "direction": "supports"
+        },
+        {
+          "feature": "src_pkts",
+          "value": 2.0,
+          "shap": 0.02753,
+          "direction": "supports"
+        }
+      ],
+      "note": "Attributions describe model behaviour, not the real-world cause of the traffic. One-hot features look like conn_state_REJ (value 1 = record has that category).",
+      "evidence_id": "E7.1"
+    }
+  }
+}

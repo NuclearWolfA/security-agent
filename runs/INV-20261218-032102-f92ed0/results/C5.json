@@ -1,0 +1,35 @@
+{
+ "query": "O-RAN probe attacks, conn_state REJ, history Sr",
+ "items": [
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-DATASET",
+   "source_title": "NetsLab 5G O-RAN IDD dataset",
+   "source": "NetsLab 5G O-RAN IDD dataset",
+   "url": "https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd",
+   "score": 0.2121,
+   "text": "The NetsLab 5G O-RAN Intrusion Detection Dataset, from University College Dublin, was captured in a 5G O-RAN testbed. Its network data file contains Zeek connection records (duration, bytes, packets, protocol, service, conn_state, history and HTTP fields) labelled with attack_category, including benign traffic and attacks such as ddos, probe and bruteforce, launched against services in the O-Cloud edge. Reference: Civciss et al., IEEE GLOBECOM 2025.",
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-ZEEK-CONNSTATE",
+   "source_title": "Zeek conn.log: conn_state values",
+   "source": "Zeek conn.log: conn_state values",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "score": 0.0991,
+   "text": "Zeek's conn_state summarises how a connection progressed. SF: normal establishment and termination, the usual state for healthy TCP sessions. S0: connection attempt seen, no reply. S1: established, not terminated. REJ: connection attempt rejected. RSTO / RSTR: established, then aborted by the originator / responder with RST. RSTOS0: originator sent SYN then RST, no SYN-ACK seen. RSTRH: responder sent SYN-ACK then RST, no SYN from the originator seen. SH / SHR: half-open with FIN. OTH: no SYN seen, midstream traffic. Large numbers of S0 or REJ connections are typical of scans and SYN floods.",
+   "evidence_id": "E5.2"
+  },
+  {
+   "kind": "knowledge_passage",
+   "passage_id": "KB-ZEEK-HISTORY",
+   "source_title": "Zeek conn.log: history field",
+   "source": "Zeek conn.log: history field",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "score": 0.0945,
+   "text": "Zeek's history field records the sequence of packet events in a connection: upper case for the originator, lower case for the responder. S = SYN, h = SYN-ACK, A = pure ACK, D = packet with payload, F = FIN, R = RST, ^ = direction flipped. ShADadFf is a complete normal TCP session with data in both directions. S alone is an unanswered SYN; Sr is a SYN answered by a reset, which is what a closed port returns.",
+   "evidence_id": "E5.3"
+  }
+ ]
+}

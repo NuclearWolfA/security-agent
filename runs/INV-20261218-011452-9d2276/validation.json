@@ -1,0 +1,68 @@
+{
+  "run_dir": "C:\\Users\\Acer\\Desktop\\UCD Assignment\\security-agent-starter\\security-agent\\runs\\INV-20261218-011452-9d2276",
+  "errors": [],
+  "warnings": [],
+  "required_tools_completed": {
+    "inspect_traffic": true,
+    "run_detector": true,
+    "explain_prediction": true,
+    "retrieve_knowledge": true
+  },
+  "all_required_tools_completed": true,
+  "n_cited_evidence_ids": 5,
+  "evidence_resolution_rate": 1.0,
+  "n_claims": 5,
+  "claims_without_citation": 0,
+  "claims_with_numbers_not_in_cited_evidence": 1,
+  "auto_unsupported_claim_rate": 0.2,
+  "claims": [
+    {
+      "section": "key_findings",
+      "claim": "Service is 'ftp' (rare in benign traffic)",
+      "evidence_ids": [
+        "E2.4"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "key_findings",
+      "claim": "Detector predicts bruteforce with 99.94% confidence",
+      "evidence_ids": [
+        "E3.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": [
+        99.94
+      ]
+    },
+    {
+      "section": "key_findings",
+      "claim": "SHAP shows service='ftp' and low byte values support bruteforce",
+      "evidence_ids": [
+        "E4.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "model_evidence",
+      "claim": "service_ftp dst_bytes src_bytes conn_state_SF service_- http_trans_depth duration src_ip_bytes",
+      "evidence_ids": [
+        "E4.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    },
+    {
+      "section": "security_interpretation",
+      "claim": "Bruteforce attacks in O-RAN testbeds involve repeated login attempts against services like FTP",
+      "evidence_ids": [
+        "E5.1"
+      ],
+      "unresolved_ids": [],
+      "numbers_not_in_cited_evidence": []
+    }
+  ],
+  "valid": true
+}

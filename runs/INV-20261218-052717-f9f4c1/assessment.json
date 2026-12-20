@@ -1,0 +1,90 @@
+{
+  "investigation_id": "INV-20261218-052717-f9f4c1",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0147",
+    "decision": "benign",
+    "suspected_class": "null",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "All features observed within benign ranges (e.g., src_bytes=0.0, dst_bytes=0.0)",
+        "evidence_ids": [
+          "E1.1",
+          "E1.2"
+        ]
+      },
+      {
+        "claim": "Detector predicted probe with low confidence (0.3907 < 0.6) and SHAP shows features within benign distributions",
+        "evidence_ids": [
+          "E2.1",
+          "E3.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "src_ip_bytes",
+        "src_pkts"
+      ],
+      "opposing_features": [
+        "conn_state_REJ",
+        "history_Sr",
+        "proto_udp",
+        "proto_tcp",
+        "conn_state_S0",
+        "conn_state_SF"
+      ],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probe flags often indicate legitimate health checks in O-RAN testbeds",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E5.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Legitimate health checks or monitoring probes (per MITRE)",
+      "Misconfigured client retrying connections"
+    ],
+    "limitations": [
+      "Detector score below 0.6 indicates low confidence",
+      "No direct evidence of malicious activity in traffic"
+    ],
+    "confidence_note": "Classifier score (0.3907) is not certainty of the assessment; this is a false positive.",
+    "recommended_response": "Monitor for health checks; no immediate action needed"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 931.51,
+    "llm_calls": 6,
+    "tool_calls": 5,
+    "prompt_tokens": 18285,
+    "completion_tokens": 1231,
+    "peak_memory_mb": 116.0,
+    "energy_kwh": 0.0050247215300026574,
+    "cpu_energy_kwh": 0.002453757058889,
+    "ram_energy_kwh": 0.002570964471113663,
+    "energy_duration_s": 931.5,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

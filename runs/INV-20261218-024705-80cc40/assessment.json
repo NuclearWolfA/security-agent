@@ -1,0 +1,93 @@
+{
+  "investigation_id": "INV-20261218-024705-80cc40",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0272",
+    "decision": "attack",
+    "suspected_class": "probe",
+    "severity": "medium",
+    "key_findings": [
+      {
+        "claim": "conn_state is REJ (rare in benign traffic)",
+        "evidence_ids": [
+          "E1.5"
+        ]
+      },
+      {
+        "claim": "history is Sr (rare in benign traffic)",
+        "evidence_ids": [
+          "E1.6"
+        ]
+      },
+      {
+        "claim": "detector predicts probe with 99.74% confidence",
+        "evidence_ids": [
+          "E2.1"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "probe",
+      "output_scale": "probability",
+      "supporting_features": [
+        "conn_state_REJ",
+        "dst_ip_bytes",
+        "history_Sr",
+        "src_ip_bytes",
+        "src_bytes",
+        "src_pkts",
+        "dst_bytes",
+        "duration"
+      ],
+      "opposing_features": [],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "Probe attacks in 5G O-RAN involve scanning for open services",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "Benign traffic due to a flash crowd or misconfigured client",
+      "Service restart causing short connections"
+    ],
+    "limitations": [
+      "SHAP does not indicate real-world cause",
+      "Probe classification may have context-specific nuances"
+    ],
+    "confidence_note": "Predicted probability of 99.74% (not certainty of the assessment)",
+    "recommended_response": "Monitor for additional probe patterns; investigate if service restarts or authorized scans are occurring"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 743.94,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 14223,
+    "completion_tokens": 954,
+    "peak_memory_mb": 157.0,
+    "energy_kwh": 0.003990804371392564,
+    "cpu_energy_kwh": 0.0019526316549999998,
+    "ram_energy_kwh": 0.002038172716392565,
+    "energy_duration_s": 743.93,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

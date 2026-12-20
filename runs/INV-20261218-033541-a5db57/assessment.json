@@ -1,0 +1,94 @@
+{
+  "investigation_id": "INV-20261218-033541-a5db57",
+  "label": "standard",
+  "assessment": {
+    "case_id": "C0265",
+    "decision": "benign",
+    "suspected_class": "null",
+    "severity": "none",
+    "key_findings": [
+      {
+        "claim": "All features within benign ranges (src_bytes=0.0, dst_bytes=0.0, conn_state='S1', service='-' etc.)",
+        "evidence_ids": [
+          "E1.1",
+          "E1.2",
+          "E1.3",
+          "E1.4",
+          "E1.5",
+          "E1.6",
+          "E1.7",
+          "E1.8",
+          "E1.9",
+          "E1.10",
+          "E1.11",
+          "E1.12",
+          "E1.13",
+          "E1.14",
+          "E1.15",
+          "E1.16"
+        ]
+      }
+    ],
+    "model_evidence": {
+      "explained_class": "ddos",
+      "output_scale": "probability",
+      "supporting_features": [
+        "dst_bytes",
+        "conn_state_SF",
+        "src_bytes",
+        "service_-"
+      ],
+      "opposing_features": [
+        "duration",
+        "conn_state_RSTRH",
+        "dst_ip_bytes"
+      ],
+      "evidence_ids": [
+        "E3.1"
+      ]
+    },
+    "security_interpretation": [
+      {
+        "claim": "DDoS attacks in 5G O-RAN involve high traffic volumes, but this case shows negligible traffic",
+        "passage_ids": [
+          "KB-DATASET"
+        ],
+        "evidence_ids": [
+          "E4.1"
+        ]
+      }
+    ],
+    "alternative_explanations": [
+      "High traffic volume from a legitimate service (e.g., a testbed configuration)"
+    ],
+    "limitations": [
+      "SHAP explains model behavior, not real-world cause"
+    ],
+    "confidence_note": "Detector confidence: 0.7459 (benign)",
+    "recommended_response": "Monitor for further traffic anomalies"
+  },
+  "usage": {
+    "stop_reason": "final_answer",
+    "status": "complete",
+    "latency_s": 788.23,
+    "llm_calls": 5,
+    "tool_calls": 4,
+    "prompt_tokens": 14182,
+    "completion_tokens": 1046,
+    "peak_memory_mb": 239.2,
+    "energy_kwh": 0.004223537149728996,
+    "cpu_energy_kwh": 0.0020626992416670014,
+    "ram_energy_kwh": 0.002160837908061997,
+    "energy_duration_s": 788.23,
+    "energy_cpu_mode": "windows_emi",
+    "energy_measurement": "measured CPU, modelled RAM",
+    "energy_cpu_tdp_w": 85,
+    "energy_cpu_model": "Intel(R) Core(TM) i3-8145U CPU @ 2.10GHz",
+    "energy_tracking_mode": "machine",
+    "energy_error": null,
+    "energy_codecarbon_version": "3.3.3",
+    "energy_cpu_count": 4,
+    "energy_ram_total_gb": 11.9,
+    "energy_os": "Windows-10-10.0.26200-SP0"
+  }
+}

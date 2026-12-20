@@ -208,6 +208,8 @@ class Agent:
                 if not ok:
                     messages.append({"role": "user", "content": "FORMAT ERROR: reply with one valid JSON object."})
                     continue
+                if msg.get("action") == "final":
+                    msg = {"final": msg.get("args", {})}
                 # ---- final answer ----
                 if "final" in msg:
                     done = {c["tool"] for c in trace.calls if c["status"] == "ok"}

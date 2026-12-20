@@ -1,0 +1,22 @@
+{
+ "items": [
+  {
+   "kind": "detector_prediction",
+   "case_id": "C0299",
+   "model_id": "RandomForestClassifier-netslab5goran-v1",
+   "predicted_class": "bruteforce",
+   "class_scores": {
+    "benign": 0.0002,
+    "bruteforce": 0.9994,
+    "ddos": 0.0004,
+    "probe": 0.0
+   },
+   "score_type": "mean predict_proba over the case's records (classifier score, not certainty)",
+   "n_records": 1,
+   "record_votes": {
+    "bruteforce": 1
+   },
+   "evidence_id": "E2.1"
+  }
+ ]
+}
